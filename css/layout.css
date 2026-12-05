@@ -1104,9 +1104,13 @@
     display: inline-flex;
   }
 
+  .hero {
+    min-height: calc(100svh - var(--mobile-bar-h));
+  }
+
   .hero__content {
     grid-template-columns: 1fr;
-    padding-bottom: calc(var(--mobile-bar-h) + 2.25rem);
+    padding-bottom: 2.25rem;
   }
 
   .hero__aside {
@@ -1114,8 +1118,8 @@
   }
 
   .hero__title {
-    font-size: clamp(1.68rem, 7.1vw, 2.5rem);
-    letter-spacing: 0.05em;
+    font-size: clamp(1.58rem, 6.7vw, 2.35rem);
+    letter-spacing: 0.04em;
   }
 
   .heading-h2 {
