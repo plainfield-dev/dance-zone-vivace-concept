@@ -588,6 +588,15 @@
 
 /* --- Responsive Adjustments for Cinema & Filmstrip on Mobile (375px) --- */
 @media (max-width: 768px) {
+  .header-controls {
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .sound-toggle {
+    padding: 0.36rem 0.55rem;
+  }
+
   .sound-toggle__label {
     display: none;
   }
@@ -597,7 +606,7 @@
   }
 
   .cinema-nav {
-    right: 0.75rem;
+    right: 0.65rem;
     gap: 0.65rem;
   }
 
@@ -615,11 +624,13 @@
     grid-template-columns: 1fr;
     align-content: center;
     gap: 1.25rem;
-    padding: calc(var(--header-h) + 2.5rem) 3rem calc(var(--mobile-bar-h) + 1.5rem) var(--gutter);
+    padding: calc(var(--header-h) + 2.5rem) 3.6rem calc(var(--mobile-bar-h) + 1.5rem) var(--gutter);
   }
 
   .cinema-act__frame {
-    max-height: 38vh;
+    width: 90%;
+    margin-inline: auto;
+    max-height: 36vh;
     aspect-ratio: 4 / 3.4;
   }
 
@@ -636,12 +647,14 @@
   .filmstrip-gallery {
     height: auto;
     padding-block: var(--space-lg);
+    overflow-x: clip;
   }
 
   .filmstrip__sticky {
     position: static;
     height: auto;
     padding-top: 0;
+    overflow: hidden;
   }
 
   .filmstrip__head {
@@ -651,6 +664,8 @@
   }
 
   .filmstrip__track {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -658,7 +673,7 @@
   }
 
   .filmstrip-card {
-    flex: 0 0 80vw;
+    flex: 0 0 78vw;
     scroll-snap-align: center;
   }
 }

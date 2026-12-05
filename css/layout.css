@@ -1182,6 +1182,27 @@
     padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
   }
 
+  .pillars,
+  .trial,
+  .tariff,
+  .faq,
+  .access,
+  .finale {
+    overflow-x: clip;
+  }
+
+  .brand-mark__en {
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .brand-mark__sub {
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
   .site-nav {
     display: none;
   }

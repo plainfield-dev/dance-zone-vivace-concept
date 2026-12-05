@@ -16,6 +16,7 @@ html {
   -webkit-text-size-adjust: 100%;
   background-color: var(--color-paper);
   color: var(--color-ink);
+  overflow-x: clip;
 }
 
 body {
@@ -26,7 +27,7 @@ body {
   letter-spacing: 0.04em;
   color: var(--color-ink-soft);
   background-color: var(--color-paper);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "palt" 1;
