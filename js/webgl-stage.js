@@ -28,6 +28,7 @@
     varying vec2 v_uv;
     uniform float u_time;
     uniform float u_scroll;
+    uniform float u_velocity;
     uniform vec2 u_mouse;
     uniform vec2 u_res;
 
@@ -62,32 +63,32 @@
       float aspect = u_res.x / max(u_res.y, 1.0);
       vec2 p = vec2(uv.x * aspect, uv.y);
 
-      float t = u_time * 0.22;
-      float scrollShift = u_scroll * 1.4;
+      float t = u_time * 0.24;
+      float scrollShift = u_scroll * 1.6;
+      float surge = clamp(u_velocity, 0.0, 1.0);
 
-      // Flowing silver silk waves
+      // Flowing silver silk waves reacting to scroll velocity
       vec2 q = vec2(
-        fbm(p * 1.8 + vec2(t, scrollShift * 0.4)),
-        fbm(p * 1.8 + vec2(5.2 - t * 0.7, 1.3 + scrollShift * 0.3))
+        fbm(p * 1.85 + vec2(t, scrollShift * 0.45)),
+        fbm(p * 1.85 + vec2(5.2 - t * 0.72, 1.3 + scrollShift * 0.35))
       );
-      float silk = fbm(p * 2.4 + 2.2 * q + vec2(t * 0.4, -t * 0.3));
+      float silk = fbm(p * (2.4 + surge * 0.45) + 2.3 * q + vec2(t * 0.45, -t * 0.35));
 
       // Pointer/touch silver light ripple
       vec2 m = vec2(u_mouse.x * aspect, 1.0 - u_mouse.y);
       float dist = length(p - m);
-      float glow = exp(-dist * 3.8) * 0.38;
+      float glow = exp(-dist * 3.5) * (0.38 + surge * 0.16);
 
-      // Palette: pure cool silver (#DDE2E4), Mortex slate (#8F979B), delicate sage mist (#8CB39D)
-      vec3 silver = vec3(0.86, 0.89, 0.90);
+      // Palette: pure cool silver (#DDE2E4), delicate botanical sage mist (#8CB39D)
+      vec3 silver = vec3(0.87, 0.90, 0.91);
       vec3 sage   = vec3(0.55, 0.70, 0.61);
 
-      float crest = smoothstep(0.42, 0.86, silk);
-      vec3 col = mix(silver, sage, smoothstep(0.3, 0.8, q.x) * 0.32);
+      float crest = smoothstep(0.40, 0.84, silk);
+      vec3 col = mix(silver, sage, smoothstep(0.3, 0.8, q.x) * 0.34);
 
-      // Subtle mineral micro-grain
-      float grain = (hash(uv * u_res * 0.5 + fract(u_time)) - 0.5) * 0.035;
-      float alpha = (crest * 0.22 + glow) + grain;
-      alpha = clamp(alpha, 0.0, 0.36);
+      float grain = (hash(uv * u_res * 0.5 + fract(u_time)) - 0.5) * 0.032;
+      float alpha = (crest * (0.24 + surge * 0.14) + glow) + grain;
+      alpha = clamp(alpha, 0.0, 0.42);
 
       gl_FragColor = vec4(col, alpha);
     }
@@ -121,6 +122,7 @@
 
   const uTime = gl.getUniformLocation(prog, 'u_time');
   const uScroll = gl.getUniformLocation(prog, 'u_scroll');
+  const uVelocity = gl.getUniformLocation(prog, 'u_velocity');
   const uMouse = gl.getUniformLocation(prog, 'u_mouse');
   const uRes = gl.getUniformLocation(prog, 'u_res');
 
@@ -128,11 +130,12 @@
   let mouseY = 0.45;
   let targetMX = 0.5;
   let targetMY = 0.45;
+  let lastY = window.scrollY;
+  let velocity = 0;
   let rafId = null;
   const start = performance.now();
 
   function resize() {
-    // Render at 0.55x resolution for silky 60fps on mobile Safari while looking soft & atmospheric
     const scale = window.innerWidth <= 768 ? 0.5 : 0.65;
     canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
     canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
@@ -143,11 +146,16 @@
     mouseX += (targetMX - mouseX) * 0.06;
     mouseY += (targetMY - mouseY) * 0.06;
 
+    const dy = Math.abs(window.scrollY - lastY);
+    lastY = window.scrollY;
+    velocity = Math.min(1.0, velocity * 0.90 + dy * 0.012);
+
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const scrollNorm = window.scrollY / maxScroll;
 
     gl.uniform1f(uTime, (now - start) * 0.001);
     gl.uniform1f(uScroll, scrollNorm);
+    gl.uniform1f(uVelocity, velocity);
     gl.uniform2f(uMouse, mouseX, mouseY);
     gl.uniform2f(uRes, canvas.width, canvas.height);
 

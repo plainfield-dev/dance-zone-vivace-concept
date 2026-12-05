@@ -703,3 +703,269 @@
     pointer-events: auto !important;
   }
 }
+
+/* ==========================================================================
+   09. v6 BEYOND APPLE — Illuminated Manifesto, Spec Metrics & Light Switcher
+   ========================================================================== */
+
+/* Cinema HUD Live Metronome Pendulum */
+.cinema-hud__bpm-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.cinema-hud__pendulum {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background: var(--color-accent-on-dark);
+  transform-origin: bottom center;
+  position: relative;
+}
+
+.cinema-hud__pendulum::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+/* Apple-Style Scroll-Scrubbed Illuminated Manifesto */
+.manifesto-stage {
+  position: relative;
+  height: 185vh;
+  background-color: var(--color-mortex-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(140, 179, 157, 0.14) 0%, transparent 58%),
+    var(--mortex-grain);
+  color: var(--color-ink-on-dark);
+}
+
+.manifesto__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--header-h) var(--gutter) 3rem;
+  overflow: hidden;
+}
+
+.manifesto__inner {
+  max-width: 960px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.manifesto__label {
+  font-family: var(--font-serif-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.24em;
+  color: var(--color-accent-on-dark);
+  margin-bottom: 1.75rem;
+}
+
+.manifesto__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 3.1vw, 2.7rem);
+  line-height: 1.75;
+  letter-spacing: 0.06em;
+  color: var(--color-white);
+}
+
+.manifesto__phrase {
+  display: inline;
+  opacity: 0.16;
+  transition: text-shadow 0.45s ease;
+}
+
+.manifesto__phrase.is-lit {
+  text-shadow: 0 0 28px rgba(221, 226, 228, 0.24);
+}
+
+.manifesto__meter {
+  margin-top: 2.5rem;
+  width: min(240px, 60vw);
+  height: 1px;
+  background-color: rgba(221, 226, 228, 0.2);
+  overflow: hidden;
+}
+
+.manifesto__meter-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-silver);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Apple-Grade Precision Metric Strip */
+.spec-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+  background-color: var(--color-white);
+}
+
+.spec-metric {
+  padding: clamp(1.75rem, 3.5vw, 3rem) clamp(1.1rem, 2.5vw, 2rem);
+  border-right: 1px solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.spec-metric:last-child {
+  border-right: none;
+}
+
+.spec-metric__eyebrow {
+  font-family: var(--font-serif-en);
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  color: var(--color-muted);
+}
+
+.spec-metric__value {
+  font-family: var(--font-serif-en);
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.spec-metric__unit {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  margin-left: 0.25rem;
+  color: var(--color-accent);
+}
+
+.spec-metric__label {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* Interactive Studio Light Switcher (Morning / Silver / Evening Mortex) */
+.light-switcher-bar {
+  max-width: var(--container-max);
+  margin: -1.5rem auto var(--space-lg);
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.light-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background-color: var(--color-stone);
+  border: 1px solid var(--color-rule);
+}
+
+.light-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-serif-en);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-soft);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.light-switcher__btn.is-active {
+  background-color: var(--color-mortex-deep);
+  color: var(--color-white);
+}
+
+.light-switcher__swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 31, 32, 0.25);
+}
+
+.light-switcher__swatch--morning { background-color: #F4F5F4; }
+.light-switcher__swatch--silver { background-color: #B8C0C3; }
+.light-switcher__swatch--evening { background-color: #363B3D; }
+
+.light-switcher__caption {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+#access-panorama img {
+  transition: filter 0.75s var(--ease-vivace), transform 1.55s var(--ease-vivace);
+}
+
+@media (max-width: 900px) {
+  .spec-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .spec-metric:nth-child(2n) {
+    border-right: none;
+  }
+
+  .spec-metric:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--color-rule);
+  }
+}
+
+@media (max-width: 768px) {
+  .manifesto-stage {
+    height: 155vh;
+  }
+
+  .manifesto__text {
+    font-size: clamp(1.22rem, 5.1vw, 1.65rem);
+    line-height: 1.85;
+  }
+
+  .light-switcher-bar {
+    margin-top: -1rem;
+  }
+
+  .light-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .light-switcher__btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.5rem 0.45rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-stage {
+    height: auto;
+  }
+  .manifesto__sticky {
+    position: static;
+    height: auto;
+    padding-block: 4rem;
+  }
+  .manifesto__phrase {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}

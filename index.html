@@ -20,11 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Modular Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css?v=5">
-  <link rel="stylesheet" href="css/base.css?v=5">
-  <link rel="stylesheet" href="css/layout.css?v=5">
-  <link rel="stylesheet" href="css/motion.css?v=5">
-  <link rel="stylesheet" href="css/cinema.css?v=5">
+  <link rel="stylesheet" href="css/tokens.css?v=6">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/layout.css?v=6">
+  <link rel="stylesheet" href="css/motion.css?v=6">
+  <link rel="stylesheet" href="css/cinema.css?v=6">
 </head>
 <body>
   <a href="#main-content" class="skip-link">本文へスキップ</a>
@@ -214,6 +214,28 @@
     </section>
 
     <!-- ====================================================================
+         01.5 ILLUMINATED MANIFESTO — Scroll-Scrubbed Phrase Illumination
+         ==================================================================== -->
+    <section class="manifesto-stage" id="manifesto-stage" aria-label="スタジオマニフェスト">
+      <div class="manifesto__sticky">
+        <div class="manifesto__inner">
+          <p class="manifesto__label">MANIFESTO &mdash; MORTEX, SILVER &amp; BOTANICAL</p>
+          <p class="manifesto__text">
+            <span class="manifesto__phrase">白とモールテックスの静寂に、</span>
+            <span class="manifesto__phrase">澄んだシルバーの光が落ちる。</span>
+            <span class="manifesto__phrase">植物と花がそっと息づくフロアで、</span>
+            <span class="manifesto__phrase">背筋が伸び、呼吸が深くなる。</span>
+            <span class="manifesto__phrase">最初のひと拍を踏み出した瞬間、</span>
+            <span class="manifesto__phrase">あなたの毎日が、軽やかに動き出す。</span>
+          </p>
+          <div class="manifesto__meter" aria-hidden="true">
+            <div class="manifesto__meter-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          02. APPLE-STYLE 4-ACT STICKY SCROLL-DRIVEN CINEMA
          ==================================================================== -->
     <section class="cinema-story" id="cinema-story" aria-label="スクロール連動シネマ体験">
@@ -222,7 +244,10 @@
 
         <div class="cinema-hud" aria-hidden="true">
           <span>SCROLL EXPERIENCE</span>
-          <span class="cinema-hud__bpm">♩ = <span data-cinema-bpm>88</span> VIVACE</span>
+          <span class="cinema-hud__bpm-wrap">
+            <span class="cinema-hud__pendulum"></span>
+            <span class="cinema-hud__bpm">♩ = <span data-cinema-bpm>88</span> VIVACE</span>
+          </span>
         </div>
 
         <nav class="cinema-nav" aria-label="シネマチャプター">
@@ -643,6 +668,32 @@
     </section>
 
     <!-- ====================================================================
+         06.5 PRECISION METRIC STRIP — Animated Count-Up Facts
+         ==================================================================== -->
+    <section class="spec-metrics" aria-label="スタジオの基本数値">
+      <div class="spec-metric">
+        <span class="spec-metric__eyebrow">FREE TRIAL</span>
+        <p class="spec-metric__value"><span data-count-to="40">40</span><span class="spec-metric__unit">分無料</span></p>
+        <span class="spec-metric__label">マンツーマン体験レッスン</span>
+      </div>
+      <div class="spec-metric">
+        <span class="spec-metric__eyebrow">MEMBERSHIP</span>
+        <p class="spec-metric__value"><span data-count-to="0">0</span><span class="spec-metric__unit">円</span></p>
+        <span class="spec-metric__label">入会金・月会費ともに無料</span>
+      </div>
+      <div class="spec-metric">
+        <span class="spec-metric__eyebrow">LOCATION</span>
+        <p class="spec-metric__value"><span data-count-to="2">2</span><span class="spec-metric__unit">分</span></p>
+        <span class="spec-metric__label">JR神戸線 大久保駅より徒歩</span>
+      </div>
+      <div class="spec-metric">
+        <span class="spec-metric__eyebrow">INTRO LESSON</span>
+        <p class="spec-metric__value"><span data-count-to="2250" data-count-comma="true">2,250</span><span class="spec-metric__unit">円</span></p>
+        <span class="spec-metric__label">入門コース 25分（都度払い可）</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          07. LESSONS & TARIFF — Architectural Catalogue Ledger
          ==================================================================== -->
     <section class="tariff" id="tariff" aria-labelledby="tariff-heading">
@@ -838,7 +889,7 @@
          09. SPACE & ACCESS — Panoramic Floor + Studio Information
          ==================================================================== -->
     <section class="access" id="access" aria-labelledby="access-heading">
-      <figure class="access__panorama photo-mask" data-parallax="0.14">
+      <figure class="access__panorama photo-mask" id="access-panorama" data-parallax="0.14">
         <img
           src="assets/images/space-floor.webp?v=4"
           alt="大きな鏡と明るい自然光、観葉植物が広がるDance zone VIVACEのダンスフロア"
@@ -847,6 +898,24 @@
           loading="lazy"
         >
       </figure>
+
+      <div class="light-switcher-bar">
+        <div class="light-switcher" id="studio-light-switcher" role="group" aria-label="スタジオ空間の光を切り替える">
+          <button type="button" class="light-switcher__btn is-active" data-mood="morning" aria-pressed="true">
+            <span class="light-switcher__swatch light-switcher__swatch--morning" aria-hidden="true"></span>
+            <span>MORNING LIGHT</span>
+          </button>
+          <button type="button" class="light-switcher__btn" data-mood="silver" aria-pressed="false">
+            <span class="light-switcher__swatch light-switcher__swatch--silver" aria-hidden="true"></span>
+            <span>SILVER NOON</span>
+          </button>
+          <button type="button" class="light-switcher__btn" data-mood="evening" aria-pressed="false">
+            <span class="light-switcher__swatch light-switcher__swatch--evening" aria-hidden="true"></span>
+            <span>EVENING MORTEX</span>
+          </button>
+        </div>
+        <p class="light-switcher__caption" id="studio-mood-caption">10:00 — 柔らかな朝の自然光が白と木目のフロアを満たす時間。</p>
+      </div>
 
       <div class="container">
         <div class="access__grid">
@@ -998,13 +1067,14 @@
   </div>
 
   <!-- Modular Scripts (Zero Heavy External CDN) -->
-  <script src="js/webgl-stage.js?v=4" defer></script>
-  <script src="js/botanical.js?v=4" defer></script>
-  <script src="js/cinema-scroll.js?v=4" defer></script>
-  <script src="js/spatial3d.js?v=4" defer></script>
-  <script src="js/sound.js?v=4" defer></script>
-  <script src="js/reveal.js?v=4" defer></script>
-  <script src="js/parallax.js?v=4" defer></script>
-  <script src="js/ui.js?v=4" defer></script>
+  <script src="js/webgl-stage.js?v=6" defer></script>
+  <script src="js/botanical.js?v=6" defer></script>
+  <script src="js/cinema-scroll.js?v=6" defer></script>
+  <script src="js/beyond-apple.js?v=6" defer></script>
+  <script src="js/spatial3d.js?v=6" defer></script>
+  <script src="js/sound.js?v=6" defer></script>
+  <script src="js/reveal.js?v=6" defer></script>
+  <script src="js/parallax.js?v=6" defer></script>
+  <script src="js/ui.js?v=6" defer></script>
 </body>
 </html>
