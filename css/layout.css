@@ -31,21 +31,23 @@
   border-bottom-color: var(--color-rule);
 }
 
-/* --- Mortex Plaster Architectural Surfaces (Subtle Micro-Cement Texture) --- */
+/* --- Real Studio Mortex Plaster Surfaces (Authentic Studio Photographs) --- */
 .mortex-light {
   background-color: var(--color-stone);
   background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 82%, rgba(162, 170, 172, 0.24) 0%, transparent 52%),
-    var(--mortex-grain);
+    linear-gradient(180deg, rgba(244, 245, 244, 0.72), rgba(229, 231, 230, 0.78)),
+    url('../assets/images/real-mortex-wall.webp');
+  background-size: cover;
+  background-position: center;
 }
 
 .mortex-deep {
   background-color: var(--color-mortex-deep);
   background-image:
-    radial-gradient(ellipse at 22% 16%, rgba(162, 170, 172, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 82% 84%, rgba(59, 91, 74, 0.16) 0%, transparent 50%),
-    var(--mortex-grain);
+    linear-gradient(180deg, rgba(28, 31, 32, 0.76), rgba(35, 38, 39, 0.82)),
+    url('../assets/images/real-mortex-deep.webp');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Silver Drawing Divider */

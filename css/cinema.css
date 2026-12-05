@@ -38,7 +38,11 @@
   width: 100%;
   height: 50.5%;
   background-color: var(--color-mortex-deep);
-  background-image: var(--mortex-grain);
+  background-image:
+    linear-gradient(180deg, rgba(28, 31, 32, 0.78), rgba(28, 31, 32, 0.84)),
+    url('../assets/images/real-mortex-deep.webp');
+  background-size: cover;
+  background-position: center;
   transition: transform 0.85s var(--ease-vivace);
   will-change: transform;
 }
@@ -291,9 +295,10 @@
   height: 360vh;
   background-color: var(--color-mortex-deep);
   background-image:
-    radial-gradient(ellipse at 20% 20%, rgba(162, 170, 172, 0.16) 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 80%, rgba(59, 91, 74, 0.2) 0%, transparent 55%),
-    var(--mortex-grain);
+    linear-gradient(180deg, rgba(28, 31, 32, 0.78), rgba(28, 31, 32, 0.84)),
+    url('../assets/images/real-mortex-deep.webp');
+  background-size: cover;
+  background-position: center;
   color: var(--color-ink-on-dark);
 }
 
@@ -741,8 +746,10 @@
   height: 185vh;
   background-color: var(--color-mortex-deep);
   background-image:
-    radial-gradient(ellipse at 50% 45%, rgba(140, 179, 157, 0.14) 0%, transparent 58%),
-    var(--mortex-grain);
+    linear-gradient(180deg, rgba(28, 31, 32, 0.78), rgba(28, 31, 32, 0.84)),
+    url('../assets/images/real-mortex-deep.webp');
+  background-size: cover;
+  background-position: center;
   color: var(--color-ink-on-dark);
 }
 
