@@ -1,6 +1,6 @@
 /**
- * Dance zone VIVACE — Gentle Parallax & Tempo Scroll Progress Hairline
- * Lightweight rAF loop; disabled automatically under prefers-reduced-motion.
+ * Dance zone VIVACE — Smooth Mobile & Desktop Parallax + Tempo Progress Bar
+ * Enabled on both mobile and desktop for unmistakably fluid scroll motion.
  */
 (() => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,26 +13,26 @@
     const scrollY = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    // 1. Update 2px vermilion tempo progress bar
+    // 1. Update 3px top tempo progress bar
     if (progressBar && docHeight > 0) {
       const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    // 2. Gentle vertical parallax on editorial photos (desktop / tablet)
-    if (!prefersReduced && window.innerWidth > 768) {
+    // 2. Clearly perceptible, silky GPU parallax on BOTH mobile and desktop
+    if (!prefersReduced) {
       const vh = window.innerHeight;
+      const isMobile = window.innerWidth <= 768;
+      const factor = isMobile ? 0.28 : 0.42;
+      const maxShift = isMobile ? 34 : 58;
+
       parallaxEls.forEach((el) => {
-        const speed = parseFloat(el.dataset.parallax || '0.08');
+        const speed = parseFloat(el.dataset.parallax || '0.12');
         const rect = el.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > vh + 120) return;
+        if (rect.bottom < -160 || rect.top > vh + 160) return;
         const centerOffset = rect.top + rect.height / 2 - vh / 2;
-        const shift = Math.max(-42, Math.min(42, centerOffset * speed * -0.25));
+        const shift = Math.max(-maxShift, Math.min(maxShift, centerOffset * speed * -factor));
         el.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
-      });
-    } else if (parallaxEls.length) {
-      parallaxEls.forEach((el) => {
-        el.style.transform = '';
       });
     }
 

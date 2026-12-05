@@ -1,27 +1,38 @@
 /* ==========================================================================
-   Dance zone VIVACE — Design Tokens
+   Dance zone VIVACE — Design Tokens (Mortex × Silver × White × Botanical)
    Theme: 「ひと拍、生きる速度が上がる。」 (A single beat, and life moves vivace.)
-   Palette: 2 base neutrals (Alabaster / Sumi) + 1 restrained accent (Vivace Vermilion)
+   Palette: Pure White & Mortex Gray + Cool Silver + Botanical Sage (Zero Gold)
    ========================================================================== */
 
 :root {
-  /* --- Color System (Strict 2-3 Color Discipline) --- */
-  --color-paper: #F7F5F2;         /* Warm Alabaster — main canvas */
-  --color-white: #FFFFFF;         /* Pure gallery white */
-  --color-stone: #ECE8E2;         /* Soft warm stone surface */
-  --color-rule: #D9D4CC;          /* Hairline borders on light */
-  --color-rule-dark: rgba(247, 245, 242, 0.16); /* Hairline borders on dark */
+  /* --- Color System (Mortex × Silver × White + Botanical Sage Accent) --- */
+  --color-white: #FFFFFF;           /* Pure crisp white */
+  --color-paper: #F4F5F4;           /* Architectural cool alabaster-white */
+  --color-stone: #E5E7E6;           /* Light Mortex micro-cement ground */
+  --color-mortex-deep: #232627;     /* Deep hand-troweled Mortex charcoal */
+  --color-mortex-panel: #2E3234;    /* Elevated Mortex surface */
 
-  --color-ink: #181715;           /* Deep Sumi Charcoal — primary text & dark canvas */
-  --color-ink-soft: #43403C;      /* Body copy — AAA contrast (>9:1 on paper) */
-  --color-muted: #6C6760;         /* Captions & labels — AA+ contrast (>5.2:1 on paper) */
-  --color-ink-on-dark: #F4F1EC;   /* Primary text on dark sumi */
-  --color-muted-on-dark: #B5AFA7; /* Secondary text on dark sumi (>7:1 on ink) */
+  --color-silver: #A2AAAC;          /* Matte architectural silver */
+  --color-silver-bright: #DDE2E4;   /* Brushed silver highlight */
+  --gradient-silver: linear-gradient(110deg, #8F979B 0%, #E7EBED 48%, #9AA2A6 100%);
 
-  /* Single Accent Color: Vivace Vermilion (restrained heartbeat / tempo mark) */
-  --color-accent: #A63A2E;
-  --color-accent-hover: #8C2D22;
-  --color-accent-soft: rgba(166, 58, 46, 0.12);
+  --color-rule: #D4D8D7;            /* Crisp silver hairline on light */
+  --color-rule-dark: rgba(221, 226, 228, 0.22); /* Silver hairline on Mortex dark */
+
+  --color-ink: #1C1F20;             /* Primary charcoal-ink (AAA contrast) */
+  --color-ink-soft: #3B4042;        /* Body copy (AAA >9:1 on paper/white) */
+  --color-muted: #5F6669;           /* Captions & labels (AA+ >5.5:1) */
+  --color-ink-on-dark: #F4F6F5;     /* Crisp white on deep Mortex */
+  --color-muted-on-dark: #BFC6C8;   /* Soft silver-gray on deep Mortex (>8:1) */
+
+  /* Single Accent Color: Botanical Eucalyptus / Sage Green (Zero Gold) */
+  --color-accent: #3B5B4A;
+  --color-accent-hover: #2A4336;
+  --color-accent-on-dark: #8CB39D;  /* Luminous sage for dark Mortex legibility */
+  --color-accent-soft: rgba(59, 91, 74, 0.11);
+
+  /* --- Mortex Micro-Cement Plaster Texture (Subtle SVG mineral grain) --- */
+  --mortex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
 
   /* --- Typography --- */
   --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
@@ -29,40 +40,39 @@
   --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
 
   /* Fluid Type Scale (Readability floor: 16px body) */
-  --text-xs: 0.8125rem;                          /* 13px */
-  --text-sm: 0.9375rem;                          /* 15px */
-  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem); /* 16px -> 17px */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
   --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   --text-h3: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
-  --text-h2: clamp(1.85rem, 1.35rem + 2.1vw, 3.25rem);
-  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
-  --text-numeral: clamp(2.5rem, 1.8rem + 3vw, 4.75rem);
+  --text-h2: clamp(1.85rem, 1.35rem + 2.1vw, 3.2rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4.45rem);
 
   /* --- Spacing & Rhythm --- */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 2rem;
   --space-lg: clamp(3.5rem, 5vw, 6rem);
-  --space-xl: clamp(5.5rem, 9vw, 10.5rem);
-  --space-2xl: clamp(7rem, 12vw, 14rem);
+  --space-xl: clamp(5.5rem, 9vw, 10rem);
+  --space-2xl: clamp(6.5rem, 11vw, 13rem);
 
   --container-max: 1320px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --header-h: 76px;
   --mobile-bar-h: 68px;
 
-  /* --- Motion Curves (Quiet, Musical, Weighted) --- */
-  --ease-vivace: cubic-bezier(0.22, 1, 0.36, 1);
+  /* --- Motion Curves (Unmistakable, Fluid, Graceful) --- */
+  --ease-vivace: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-silk: cubic-bezier(0.33, 1, 0.68, 1);
-  --dur-fast: 0.35s;
-  --dur-med: 0.75s;
-  --dur-slow: 1.15s;
+  --dur-fast: 0.38s;
+  --dur-med: 0.85s;
+  --dur-slow: 1.25s;
 
   /* --- Z-index Layers --- */
   --z-base: 1;
-  --z-overlay: 10;
+  --z-petals: 15;
   --z-header: 100;
   --z-progress: 120;
-  --z-drawer: 150;
   --z-mobile-bar: 140;
+  --z-drawer: 150;
 }

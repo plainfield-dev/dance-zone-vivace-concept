@@ -47,7 +47,7 @@
 
   function initReveal() {
     const targets = Array.from(
-      document.querySelectorAll('.photo-mask, [data-reveal="fade"], .split-chars')
+      document.querySelectorAll('.photo-mask, [data-reveal="fade"], .split-chars, [data-line]')
     );
 
     if (prefersReduced || !('IntersectionObserver' in window)) {

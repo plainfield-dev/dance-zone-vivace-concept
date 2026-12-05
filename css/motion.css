@@ -1,19 +1,19 @@
 /* ==========================================================================
-   Dance zone VIVACE — Quiet Motion System ("静かな3点セット + α")
-   1. Scroll Mask Reveal (clip-path + subtle scale settle)
-   2. Gentle Parallax (JS rAF transform on [data-parallax])
-   3. Character-by-character Heading Reveal (.split-chars)
-   +α: Tempo Scroll Progress Hairline & Micro-interactions
+   Dance zone VIVACE — Graceful, Clearly Visible Motion System
+   - First-view living motion: ambient floating petals/leaves, Ken Burns hero drift,
+     choreographed character-by-character entrance & silver hairline draw
+   - Scroll motion (Mobile & PC): dramatic curtain mask photo reveals with silver veil,
+     smooth dual-layer parallax, line drawing, and staggered glide-ins
    ========================================================================== */
 
-/* +α: 1.5px Vermilion Tempo Progress Bar */
+/* Top 3px Silver-Botanical Tempo Progress Bar */
 .tempo-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  background-color: var(--color-accent);
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-silver-bright), var(--color-accent));
   transform-origin: left center;
   transform: scaleX(0);
   z-index: var(--z-progress);
@@ -21,28 +21,56 @@
   will-change: transform;
 }
 
-/* 1. Scroll Image Mask Reveal */
+/* Ambient Floating Petals & Botanical Leaves Canvas */
+.botanical-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-petals);
+}
+
+/* 1. Dramatic Curtain Mask Reveal on Scroll (with Silver Veil Sweep) */
 .photo-mask {
   position: relative;
   overflow: hidden;
   background-color: var(--color-stone);
-  clip-path: inset(10% 0 0 0);
-  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  opacity: 0.2;
   transition:
-    clip-path var(--dur-slow) var(--ease-vivace),
-    opacity 0.9s var(--ease-silk);
+    clip-path 1.15s var(--ease-vivace),
+    opacity 0.7s var(--ease-silk);
+  will-change: clip-path, opacity;
 }
 
 .photo-mask--dark {
-  background-color: #242220;
+  background-color: var(--color-mortex-panel);
+}
+
+/* Gliding silver-mortex curtain shimmer as the photo reveals */
+.photo-mask::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(221, 226, 228, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 35%,
+    transparent 100%
+  );
+  transform: translateY(0%);
+  transition: transform 1.25s var(--ease-vivace), opacity 0.9s ease;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .photo-mask img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.08);
-  transition: transform 1.4s var(--ease-vivace);
+  transform: scale(1.18);
+  transition: transform 1.55s var(--ease-vivace);
   will-change: transform;
 }
 
@@ -51,17 +79,23 @@
   opacity: 1;
 }
 
+.photo-mask.is-visible::after {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+
 .photo-mask.is-visible img {
   transform: scale(1);
 }
 
-/* Soft Fade-Up for Prose & Hairline Items */
+/* 2. Clear Staggered Glide-Up for Copy, Ledger Rows & Cards */
 [data-reveal="fade"] {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(38px);
   transition:
     opacity 0.9s var(--ease-silk),
-    transform 0.95s var(--ease-vivace);
+    transform 1.05s var(--ease-vivace);
+  will-change: opacity, transform;
 }
 
 [data-reveal="fade"].is-visible {
@@ -70,44 +104,123 @@
 }
 
 /* Stagger helpers */
-[data-delay="1"] { transition-delay: 0.1s; }
-[data-delay="2"] { transition-delay: 0.2s; }
-[data-delay="3"] { transition-delay: 0.3s; }
+[data-delay="1"] { transition-delay: 0.14s; }
+[data-delay="2"] { transition-delay: 0.28s; }
+[data-delay="3"] { transition-delay: 0.42s; }
 
-/* 3. Character-by-character Heading Reveal */
+/* 3. Drawing Silver Hairline Rules */
+[data-line] {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.15s var(--ease-vivace);
+}
+
+[data-line].is-visible {
+  transform: scaleX(1);
+}
+
+/* 4. Choreographed Character-by-Character Heading Reveal */
 .split-chars .char-wrap {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
+  padding-bottom: 0.06em;
 }
 
 .split-chars .char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(105%);
+  transform: translateY(115%) rotate(2deg);
   transition:
-    transform 0.85s var(--ease-vivace),
+    transform 0.92s var(--ease-vivace),
     opacity 0.65s var(--ease-silk);
-  transition-delay: calc(var(--char-index, 0) * 32ms);
+  transition-delay: calc(var(--char-index, 0) * 38ms);
 }
 
 .split-chars.is-visible .char {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) rotate(0deg);
 }
 
-/* Subtle Hero Slow-Settle (No loading screen, immediate render) */
-@keyframes heroBreath {
-  from {
-    transform: scale(1.07);
+/* 5. Continuous Living Hero Drift (Ken Burns Breath — visibly alive on load) */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.11) translate3d(0, 0, 0);
   }
-  to {
-    transform: scale(1.01);
+  50% {
+    transform: scale(1.02) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(0, 0, 0);
   }
 }
 
 .hero__media img {
-  animation: heroBreath 3.2s var(--ease-vivace) forwards;
+  animation: heroKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Silver Light Sheen Sweep on Primary CTA */
+@keyframes silverSheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.btn--sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  animation: silverSheen 5.2s var(--ease-vivace) infinite;
+  pointer-events: none;
+}
+
+/* Botanical Breathing Sway for Editorial Floral Accents */
+@keyframes botanicalSway {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.6deg);
+  }
+}
+
+.botanical-sway {
+  animation: botanicalSway 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hero Tempo Pulse Dot */
+@keyframes tempoPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(140, 179, 157, 0.55);
+  }
+  50% {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 9px rgba(140, 179, 157, 0);
+  }
+}
+
+.hero__tempo-dot {
+  animation: tempoPulse 2.8s ease-in-out infinite;
 }
 
 /* Scroll Beat Line Animation */
@@ -131,7 +244,7 @@
 }
 
 .hero__scroll-line::after {
-  animation: scrollBeat 2.6s var(--ease-vivace) infinite;
+  animation: scrollBeat 2.4s var(--ease-vivace) infinite;
 }
 
 /* Respect User Reduced Motion Preference */
@@ -140,9 +253,15 @@
     scroll-behavior: auto;
   }
 
+  .botanical-canvas {
+    display: none;
+  }
+
   .photo-mask,
+  .photo-mask::after,
   .photo-mask img,
   [data-reveal="fade"],
+  [data-line],
   .split-chars .char {
     opacity: 1 !important;
     clip-path: none !important;
@@ -151,8 +270,15 @@
     animation: none !important;
   }
 
+  .photo-mask::after {
+    display: none !important;
+  }
+
   .hero__media img,
-  .hero__scroll-line::after {
+  .hero__scroll-line::after,
+  .hero__tempo-dot,
+  .btn--sheen::before,
+  .botanical-sway {
     animation: none !important;
     transform: none !important;
   }
