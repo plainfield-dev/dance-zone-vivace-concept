@@ -20,22 +20,46 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Modular Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css?v=3">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/motion.css?v=3">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/layout.css?v=4">
+  <link rel="stylesheet" href="css/motion.css?v=4">
+  <link rel="stylesheet" href="css/cinema.css?v=4">
 </head>
 <body>
   <a href="#main-content" class="skip-link">本文へスキップ</a>
 
+  <!-- Real-Time Custom GLSL WebGL Mortex-Silver Liquid Light Shader -->
+  <canvas id="webgl-stage" class="webgl-stage" aria-hidden="true"></canvas>
+
+  <!-- Ambient Floating White Petals, Silver Blossoms & Eucalyptus Leaves -->
+  <canvas id="botanical-canvas" class="botanical-canvas" aria-hidden="true"></canvas>
+
   <!-- Top Silver-Botanical Tempo Progress Bar -->
   <div class="tempo-progress" aria-hidden="true"></div>
 
-  <!-- Ambient Floating White Petals, Silver Mist Blossoms & Eucalyptus Leaves -->
-  <canvas id="botanical-canvas" class="botanical-canvas" aria-hidden="true"></canvas>
+  <!-- Custom Silver Ring Cursor (Desktop) -->
+  <div id="silver-cursor" class="silver-cursor" aria-hidden="true"></div>
+
+  <!-- Smooth Mortex-Silver Page-Transition Veil -->
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+  <!-- Theatrical Split-Curtain Opening Sequence (~1.8s, skippable) -->
+  <div id="opening-curtain" class="opening-curtain" role="presentation">
+    <div class="opening-curtain__half opening-curtain__half--top"></div>
+    <div class="opening-curtain__half opening-curtain__half--bottom"></div>
+    <div class="opening-curtain__center">
+      <p class="opening-curtain__brand">Dance zone VIVACE</p>
+      <div class="opening-curtain__line"></div>
+      <p class="opening-curtain__tempo">TEMPO &nbsp;♩ = <span id="opening-bpm">000</span> &nbsp;VIVACE</p>
+    </div>
+    <button type="button" id="opening-skip" class="opening-curtain__skip" aria-label="オープニングをスキップ">
+      SKIP &rarr;
+    </button>
+  </div>
 
   <!-- ======================================================================
-       HEADER & NAVIGATION
+       HEADER & NAVIGATION + 1-TAP SOUND TOGGLE
        ====================================================================== -->
   <header class="site-header" id="site-header">
     <div class="site-header__inner">
@@ -46,11 +70,11 @@
 
       <nav class="site-nav" aria-label="メインナビゲーション">
         <ul class="site-nav__list">
+          <li><a href="#cinema-story" class="site-nav__link">物語</a></li>
           <li><a href="#philosophy" class="site-nav__link">世界観</a></li>
-          <li><a href="#beauty" class="site-nav__link">3つの変化</a></li>
-          <li><a href="#trial" class="site-nav__link">体験レッスン</a></li>
+          <li><a href="#filmstrip-gallery" class="site-nav__link">空間</a></li>
+          <li><a href="#trial" class="site-nav__link">体験</a></li>
           <li><a href="#tariff" class="site-nav__link">料金</a></li>
-          <li><a href="#faq" class="site-nav__link">よくある質問</a></li>
           <li><a href="#access" class="site-nav__link">アクセス</a></li>
         </ul>
         <a
@@ -63,17 +87,34 @@
         </a>
       </nav>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-label="メニューを開く"
-        aria-controls="mobile-drawer"
-        aria-expanded="false"
-      >
-        <span class="menu-toggle__line"></span>
-        <span class="menu-toggle__line"></span>
-      </button>
+      <div class="header-controls">
+        <button
+          type="button"
+          id="sound-toggle"
+          class="sound-toggle"
+          aria-pressed="false"
+          aria-label="操作音のオン・オフを切り替え"
+        >
+          <span class="sound-toggle__bars" aria-hidden="true">
+            <span class="sound-toggle__bar"></span>
+            <span class="sound-toggle__bar"></span>
+            <span class="sound-toggle__bar"></span>
+          </span>
+          <span class="sound-toggle__label">SOUND OFF</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="メニューを開く"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -84,25 +125,25 @@
     </button>
 
     <nav class="mobile-drawer__nav" aria-label="モバイルナビゲーション">
-      <a href="#philosophy" class="mobile-drawer__link">
+      <a href="#cinema-story" class="mobile-drawer__link">
         <span class="mobile-drawer__num">01</span>
-        <span class="mobile-drawer__label">世界観 — VIVACE</span>
+        <span class="mobile-drawer__label">4幕のシネマ — VIVACE</span>
       </a>
-      <a href="#beauty" class="mobile-drawer__link">
+      <a href="#philosophy" class="mobile-drawer__link">
         <span class="mobile-drawer__num">02</span>
-        <span class="mobile-drawer__label">踊るたびの変化</span>
+        <span class="mobile-drawer__label">モールテックスと植物の世界</span>
+      </a>
+      <a href="#filmstrip-gallery" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">03</span>
+        <span class="mobile-drawer__label">スタジオギャラリー</span>
       </a>
       <a href="#trial" class="mobile-drawer__link">
-        <span class="mobile-drawer__num">03</span>
+        <span class="mobile-drawer__num">04</span>
         <span class="mobile-drawer__label">無料体験レッスン</span>
       </a>
       <a href="#tariff" class="mobile-drawer__link">
-        <span class="mobile-drawer__num">04</span>
-        <span class="mobile-drawer__label">料金のご案内</span>
-      </a>
-      <a href="#faq" class="mobile-drawer__link">
         <span class="mobile-drawer__num">05</span>
-        <span class="mobile-drawer__label">よくあるご質問</span>
+        <span class="mobile-drawer__label">料金のご案内</span>
       </a>
       <a href="#access" class="mobile-drawer__link">
         <span class="mobile-drawer__num">06</span>
@@ -118,14 +159,14 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         01. HERO — Full-Bleed Living Frame + Floating Petals + Silver Type
+         01. HERO — Full-Bleed Living Frame + WebGL + Floating Petals
          ==================================================================== -->
     <section class="hero" id="top" aria-label="メインビジュアル">
       <div class="hero__media" data-parallax="0.24">
         <picture>
-          <source media="(max-width: 768px)" srcset="assets/images/hero-mobile.webp?v=3" type="image/webp">
+          <source media="(max-width: 768px)" srcset="assets/images/hero-mobile.webp?v=4" type="image/webp">
           <img
-            src="assets/images/hero-desktop.webp?v=3"
+            src="assets/images/hero-desktop.webp?v=4"
             alt="明石市大久保のDance zone VIVACEスタジオで優雅にホールドを組むダンサー"
             width="1800"
             height="1120"
@@ -173,10 +214,110 @@
     </section>
 
     <!-- ====================================================================
-         02. PHILOSOPHY — Mortex × Silver × Botanical Editorial Overlap
+         02. APPLE-STYLE 4-ACT STICKY SCROLL-DRIVEN CINEMA
+         ==================================================================== -->
+    <section class="cinema-story" id="cinema-story" aria-label="スクロール連動シネマ体験">
+      <div class="cinema-stage">
+        <div class="cinema-kinetic-word" aria-hidden="true">VIVACE &mdash; MORTEX &amp; BOTANICAL</div>
+
+        <div class="cinema-hud" aria-hidden="true">
+          <span>SCROLL EXPERIENCE</span>
+          <span class="cinema-hud__bpm">♩ = <span data-cinema-bpm>88</span> VIVACE</span>
+        </div>
+
+        <nav class="cinema-nav" aria-label="シネマチャプター">
+          <button type="button" class="cinema-nav__dot is-active" aria-label="第1幕へ">I</button>
+          <button type="button" class="cinema-nav__dot" aria-label="第2幕へ">II</button>
+          <button type="button" class="cinema-nav__dot" aria-label="第3幕へ">III</button>
+          <button type="button" class="cinema-nav__dot" aria-label="第4幕へ">IV</button>
+          <span class="cinema-progress" aria-hidden="true">
+            <span class="cinema-progress__fill"></span>
+          </span>
+        </nav>
+
+        <!-- Act I -->
+        <article class="cinema-act is-active">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/botanical-hydrangea.webp?v=4"
+              alt="モールテックスのグレー壁面に静かに吊るされた紫陽花のドライフラワー"
+              width="800"
+              height="1060"
+            >
+          </div>
+          <div class="cinema-act__copy">
+            <p class="cinema-act__num">ACT I &mdash; STILLNESS</p>
+            <h2 class="cinema-act__title">静寂のモールテックス、<br>花と植物の呼吸。</h2>
+            <p class="cinema-act__desc">
+              扉を開けると最初に迎えてくれるのは、手仕事で塗られたモールテックスの陰影と、白・シルバーに映える植物と花。ダンスの前のひと呼吸を、静かに整える空間です。
+            </p>
+          </div>
+        </article>
+
+        <!-- Act II -->
+        <article class="cinema-act">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/philosophy-shoes.webp?v=4"
+              alt="木のフロアへ最初のひと歩を踏み出すダンスシューズ"
+              width="760"
+              height="980"
+            >
+          </div>
+          <div class="cinema-act__copy">
+            <p class="cinema-act__num">ACT II &mdash; FIRST BEAT</p>
+            <h2 class="cinema-act__title">ひと拍、<br>重心がすっと定まる。</h2>
+            <p class="cinema-act__desc">
+              音楽が鳴り、つま先がフロアに触れる瞬間。難しいステップより先に、背筋が伸びる心地よさと「私にも踊れる」という確かな手応えが生まれます。
+            </p>
+          </div>
+        </article>
+
+        <!-- Act III -->
+        <article class="cinema-act">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/tariff-hands.webp?v=4"
+              alt="繊細に手を取り合い呼吸を合わせるプロダンサーのホールド"
+              width="900"
+              height="1220"
+            >
+          </div>
+          <div class="cinema-act__copy">
+            <p class="cinema-act__num">ACT III &mdash; HARMONY</p>
+            <h2 class="cinema-act__title">手を取り合い、<br>リズムが重なる。</h2>
+            <p class="cinema-act__desc">
+              関西トップクラスの現役プロが、お一人おひとりの呼吸に合わせてやさしくリード。はじめての方でも、その日のうちに音楽と一体になる喜びを味わえます。
+            </p>
+          </div>
+        </article>
+
+        <!-- Act IV: Expands to Full-Viewport Studio Panorama -->
+        <article class="cinema-act cinema-act--full">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/space-floor.webp?v=4"
+              alt="自然光と大きな鏡、緑の植物が広がるDance zone VIVACEのメインフロア"
+              width="1800"
+              height="960"
+            >
+          </div>
+          <div class="cinema-act__scrim" aria-hidden="true"></div>
+          <div class="cinema-act__copy">
+            <p class="cinema-act__num">ACT IV &mdash; VIVACE</p>
+            <h2 class="cinema-act__title">光あふれるフロアへ、<br>新しい日常がひらく。</h2>
+            <p class="cinema-act__desc">
+              JR大久保駅から徒歩2分。大きな鏡と自然光、緑に包まれたモダンなスタジオが、あなたの毎日を軽やかに変えていきます。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. PHILOSOPHY — Mortex × Silver × Botanical Editorial Overlap
          ==================================================================== -->
     <section class="philosophy mortex-light" id="philosophy" aria-labelledby="philosophy-heading">
-      <!-- Subtle Silver Botanical Stem Accent -->
       <svg class="philosophy__botanical-svg botanical-sway" viewBox="0 0 260 360" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
         <path d="M210 20 C165 95, 130 190, 95 340" />
         <path d="M168 94 C132 76, 108 82, 96 102 C122 114, 148 110, 168 94 Z" />
@@ -217,9 +358,9 @@
           </div>
 
           <div class="philosophy__visuals">
-            <figure class="philosophy__photo-main photo-mask" data-parallax="0.16">
+            <figure class="philosophy__photo-main photo-mask" data-parallax="0.16" data-tilt>
               <img
-                src="assets/images/philosophy-main.webp?v=3"
+                src="assets/images/philosophy-main.webp?v=4"
                 alt="美しいホールドで静かに呼吸を合わせるダンサーの立ち姿"
                 width="960"
                 height="1260"
@@ -227,54 +368,95 @@
               >
             </figure>
 
-            <figure class="philosophy__photo-sub photo-mask" data-parallax="-0.22">
+            <figure class="philosophy__photo-sub photo-mask" data-parallax="-0.22" data-tilt>
               <img
-                src="assets/images/philosophy-shoes.webp?v=3"
-                alt="フロアへ踏み出すダンスシューズのクールシルバーモノクロ接写"
-                width="760"
-                height="980"
+                src="assets/images/botanical-atelier.webp?v=4"
+                alt="モールテックスの壁面に調和する植物とボタニカルディスプレイ"
+                width="800"
+                height="1060"
                 loading="lazy"
               >
             </figure>
 
-            <p class="philosophy__caption">Mortex, Silver &amp; First Beat — Akashi Okubo</p>
-          </div>
-        </div>
-
-        <!-- Botanical & Mortex Co-Star Showcase Band -->
-        <span class="silver-rule" data-line style="margin-top: var(--space-lg);" aria-hidden="true"></span>
-        <div class="atelier-band">
-          <figure class="atelier-band__photo photo-mask" data-parallax="0.14">
-            <img
-              src="assets/images/botanical-hydrangea.webp?v=3"
-              alt="モールテックスのグレーの壁に吊るされた紫陽花のドライフラワー"
-              width="800"
-              height="1060"
-              loading="lazy"
-            >
-          </figure>
-          <figure class="atelier-band__photo photo-mask" data-parallax="-0.14">
-            <img
-              src="assets/images/botanical-atelier.webp?v=3"
-              alt="スタジオのモールテックス壁面に調和する植物とボタニカルディスプレイ"
-              width="800"
-              height="1060"
-              loading="lazy"
-            >
-          </figure>
-          <div class="atelier-band__copy" data-reveal="fade">
-            <p class="eyebrow">Botanical &amp; Mortex</p>
-            <h3 class="atelier-band__title">植物と花、質感の静けさに包まれる場所。</h3>
-            <p>
-              手仕事で仕上げたモールテックスの柔らかなグレー、光を反射するシルバーのアクセント、そして季節ごとに表情を変えるグリーンと花。スタジオの扉を開けた瞬間から、日常をそっと切り替える空気を大切にしています。
-            </p>
+            <p class="philosophy__caption">Mortex, Silver &amp; Botanical Atelier — Akashi Okubo</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         03. TEMPO OF BEAUTY — Deep Mortex Plaster Interlude + Staggered Trio
+         04. HORIZONTAL KINETIC FILMSTRIP GALLERY (Scroll-Driven Track)
+         ==================================================================== -->
+    <section class="filmstrip-gallery" id="filmstrip-gallery" aria-labelledby="filmstrip-heading">
+      <div class="filmstrip__sticky">
+        <div class="filmstrip__bg-type" aria-hidden="true">DANCE ZONE VIVACE &mdash; AKASHI</div>
+
+        <div class="filmstrip__head">
+          <div>
+            <p class="eyebrow">Studio Filmstrip</p>
+            <h2 class="heading-display heading-h2 split-chars" id="filmstrip-heading" style="margin-top: 0.75rem;">
+              空間と、踊るひととき。
+            </h2>
+          </div>
+          <span class="filmstrip__hint">SCROLL / SWIPE &rarr;</span>
+        </div>
+
+        <div class="filmstrip__track">
+          <article class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/pillar-posture.webp?v=4" alt="緑と光に包まれたフロアに凛と立つシルエット" width="880" height="1140" loading="lazy">
+            </div>
+            <div class="filmstrip-card__meta">
+              <span class="filmstrip-card__label">凛とした立ち姿</span>
+              <span class="filmstrip-card__tag">01 / POSTURE</span>
+            </div>
+          </article>
+
+          <article class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/botanical-hydrangea.webp?v=4" alt="モールテックス壁面のドライフラワー" width="800" height="1060" loading="lazy">
+            </div>
+            <div class="filmstrip-card__meta">
+              <span class="filmstrip-card__label">モールテックスと花</span>
+              <span class="filmstrip-card__tag">02 / BOTANICAL</span>
+            </div>
+          </article>
+
+          <article class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/pillar-supple.webp?v=4" alt="鏡に向かって腕を伸ばすグループレッスン" width="1000" height="760" loading="lazy">
+            </div>
+            <div class="filmstrip-card__meta">
+              <span class="filmstrip-card__label">しなやかな動き</span>
+              <span class="filmstrip-card__tag">03 / SUPPLE</span>
+            </div>
+          </article>
+
+          <article class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/pillar-radiance.webp?v=4" alt="講師と笑顔で手を取り合うレッスン" width="1000" height="760" loading="lazy">
+            </div>
+            <div class="filmstrip-card__meta">
+              <span class="filmstrip-card__label">笑顔が生まれるリード</span>
+              <span class="filmstrip-card__tag">04 / RADIANCE</span>
+            </div>
+          </article>
+
+          <article class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/trial-welcome.webp?v=4" alt="モールテックスカウンターでお迎えする講師陣" width="1100" height="760" loading="lazy">
+            </div>
+            <div class="filmstrip-card__meta">
+              <span class="filmstrip-card__label">モダンなレセプション</span>
+              <span class="filmstrip-card__tag">05 / WELCOME</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. TEMPO OF BEAUTY — Deep Mortex Plaster Interlude + Staggered Trio
          ==================================================================== -->
     <section class="pillars mortex-deep" id="beauty" aria-labelledby="beauty-heading">
       <div class="container">
@@ -292,15 +474,14 @@
         <span class="silver-rule silver-rule--dark" data-line aria-hidden="true"></span>
 
         <div class="pillars__list">
-          <!-- Pillar I -->
           <article class="pillar-item pillar-item--one">
             <div class="pillar-item__meta">
               <span class="pillar-item__roman">I</span>
               <span class="pillar-item__en">Posture — 立ち姿</span>
             </div>
-            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="0.16">
+            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="0.16" data-tilt>
               <img
-                src="assets/images/pillar-posture.webp?v=3"
+                src="assets/images/pillar-posture.webp?v=4"
                 alt="緑の植物と自然光あふれるスタジオの中央に凛と立つ立ち姿"
                 width="880"
                 height="1140"
@@ -313,15 +494,14 @@
             </p>
           </article>
 
-          <!-- Pillar II -->
           <article class="pillar-item pillar-item--two">
             <div class="pillar-item__meta">
               <span class="pillar-item__roman">II</span>
               <span class="pillar-item__en">Suppleness — しなやかさ</span>
             </div>
-            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="-0.16">
+            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="-0.16" data-tilt>
               <img
-                src="assets/images/pillar-supple.webp?v=3"
+                src="assets/images/pillar-supple.webp?v=4"
                 alt="鏡に向かって腕を伸ばし軽やかに踊るグループレッスン風景"
                 width="1000"
                 height="760"
@@ -334,15 +514,14 @@
             </p>
           </article>
 
-          <!-- Pillar III -->
           <article class="pillar-item pillar-item--three">
             <div class="pillar-item__meta">
               <span class="pillar-item__roman">III</span>
               <span class="pillar-item__en">Radiance — 輝き</span>
             </div>
-            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="0.14">
+            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="0.14" data-tilt>
               <img
-                src="assets/images/pillar-radiance.webp?v=3"
+                src="assets/images/pillar-radiance.webp?v=4"
                 alt="講師と手を取り合い自然な笑顔で踊る生徒のレッスン風景"
                 width="1000"
                 height="760"
@@ -359,7 +538,7 @@
     </section>
 
     <!-- ====================================================================
-         04. FIRST STEP (TRIAL) — Sticky Split Magazine Spread
+         06. FIRST STEP (TRIAL) — Sticky Split Magazine Spread
          ==================================================================== -->
     <section class="trial" id="trial" aria-labelledby="trial-heading">
       <div class="container">
@@ -426,9 +605,9 @@
                 <span class="step-block__num tabular">02</span>
                 <h3 class="step-block__title">モールテックスのカウンターでお迎え</h3>
               </div>
-              <figure class="step-block__photo photo-mask">
+              <figure class="step-block__photo photo-mask" data-tilt>
                 <img
-                  src="assets/images/trial-welcome.webp?v=3"
+                  src="assets/images/trial-welcome.webp?v=4"
                   alt="モールテックスのカウンターで笑顔でお迎えするDance zone VIVACEの講師陣"
                   width="1100"
                   height="760"
@@ -445,9 +624,9 @@
                 <span class="step-block__num tabular">03</span>
                 <h3 class="step-block__title">音楽に合わせて、最初の40分</h3>
               </div>
-              <figure class="step-block__photo photo-mask">
+              <figure class="step-block__photo photo-mask" data-tilt>
                 <img
-                  src="assets/images/trial-lesson.webp?v=3"
+                  src="assets/images/trial-lesson.webp?v=4"
                   alt="緑と光に包まれたスタジオで和やかにステップを楽しむレッスン風景"
                   width="1100"
                   height="760"
@@ -464,7 +643,7 @@
     </section>
 
     <!-- ====================================================================
-         05. LESSONS & TARIFF — Architectural Catalogue Ledger
+         07. LESSONS & TARIFF — Architectural Catalogue Ledger
          ==================================================================== -->
     <section class="tariff" id="tariff" aria-labelledby="tariff-heading">
       <div class="container">
@@ -536,9 +715,9 @@
           </div>
 
           <aside class="tariff__aside">
-            <figure class="tariff__photo photo-mask" data-parallax="0.14">
+            <figure class="tariff__photo photo-mask" data-parallax="0.14" data-tilt>
               <img
-                src="assets/images/tariff-hands.webp?v=3"
+                src="assets/images/tariff-hands.webp?v=4"
                 alt="丁寧に手を取り合いホールドを組むプロダンサーのシルバーモノクロクローズアップ"
                 width="900"
                 height="1220"
@@ -555,7 +734,7 @@
     </section>
 
     <!-- ====================================================================
-         06. FAQ — Minimal Hairline Accordion on Light Mortex Ground
+         08. FAQ — Minimal Hairline Accordion on Light Mortex Ground
          ==================================================================== -->
     <section class="faq mortex-light" id="faq" aria-labelledby="faq-heading">
       <div class="container">
@@ -656,12 +835,12 @@
     </section>
 
     <!-- ====================================================================
-         07. SPACE & ACCESS — Panoramic Floor + Studio Information
+         09. SPACE & ACCESS — Panoramic Floor + Studio Information
          ==================================================================== -->
     <section class="access" id="access" aria-labelledby="access-heading">
       <figure class="access__panorama photo-mask" data-parallax="0.14">
         <img
-          src="assets/images/space-floor.webp?v=3"
+          src="assets/images/space-floor.webp?v=4"
           alt="大きな鏡と明るい自然光、観葉植物が広がるDance zone VIVACEのダンスフロア"
           width="1800"
           height="960"
@@ -724,9 +903,9 @@
           </div>
 
           <div class="access__sign-wrap">
-            <figure class="access__sign photo-mask" data-parallax="-0.14">
+            <figure class="access__sign photo-mask" data-parallax="-0.14" data-tilt>
               <img
-                src="assets/images/access-sign.webp?v=3"
+                src="assets/images/access-sign.webp?v=4"
                 alt="水田ビル外壁に掲げられたDance zone VIVACEの丸い看板"
                 width="840"
                 height="1060"
@@ -740,7 +919,7 @@
     </section>
 
     <!-- ====================================================================
-         08. FINALE CTA — Deep Mortex Plaster Closing
+         10. FINALE CTA — Deep Mortex Plaster Closing
          ==================================================================== -->
     <section class="finale mortex-deep" aria-labelledby="finale-heading">
       <div class="container">
@@ -818,10 +997,14 @@
     </a>
   </div>
 
-  <!-- Modular Scripts -->
-  <script src="js/botanical.js?v=3" defer></script>
-  <script src="js/reveal.js?v=3" defer></script>
-  <script src="js/parallax.js?v=3" defer></script>
-  <script src="js/ui.js?v=3" defer></script>
+  <!-- Modular Scripts (Zero Heavy External CDN) -->
+  <script src="js/webgl-stage.js?v=4" defer></script>
+  <script src="js/botanical.js?v=4" defer></script>
+  <script src="js/cinema-scroll.js?v=4" defer></script>
+  <script src="js/spatial3d.js?v=4" defer></script>
+  <script src="js/sound.js?v=4" defer></script>
+  <script src="js/reveal.js?v=4" defer></script>
+  <script src="js/parallax.js?v=4" defer></script>
+  <script src="js/ui.js?v=4" defer></script>
 </body>
 </html>

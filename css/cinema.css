@@ -1,0 +1,690 @@
+/* ==========================================================================
+   Dance zone VIVACE — v4 Maximalist Cinema, WebGL, 3D Spatial & Sound UI
+   Apple-Level Sticky Scroll-Driven Cinema + Horizontal Kinetic Filmstrip +
+   Opening Curtain + Tactile Ripple + Custom Silver Cursor
+   ========================================================================== */
+
+/* --- 01. Fixed WebGL Liquid Silver Shader Layer --- */
+.webgl-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+/* --- 02. Theatrical Split-Curtain Opening Sequence --- */
+.opening-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.opening-curtain.is-done {
+  display: none;
+}
+
+.opening-curtain__half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background-color: var(--color-mortex-deep);
+  background-image: var(--mortex-grain);
+  transition: transform 0.85s var(--ease-vivace);
+  will-change: transform;
+}
+
+.opening-curtain__half--top {
+  top: 0;
+  border-bottom: 1px solid rgba(221, 226, 228, 0.25);
+}
+
+.opening-curtain__half--bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(221, 226, 228, 0.25);
+}
+
+.opening-curtain.is-leaving .opening-curtain__half--top {
+  transform: translateY(-102%);
+}
+
+.opening-curtain.is-leaving .opening-curtain__half--bottom {
+  transform: translateY(102%);
+}
+
+.opening-curtain__center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--color-ink-on-dark);
+  padding: 2rem;
+  transition: opacity 0.4s ease, transform 0.6s var(--ease-vivace);
+}
+
+.opening-curtain.is-leaving .opening-curtain__center {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.opening-curtain__brand {
+  font-family: var(--font-serif-en);
+  font-size: clamp(1.65rem, 4vw, 2.75rem);
+  letter-spacing: 0.22em;
+  font-weight: 400;
+  color: var(--color-white);
+}
+
+.opening-curtain__line {
+  width: min(260px, 60vw);
+  height: 1px;
+  margin: 1.25rem auto;
+  background: var(--gradient-silver);
+  animation: openingLine 1.2s var(--ease-vivace) forwards;
+  transform-origin: center;
+}
+
+@keyframes openingLine {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.opening-curtain__tempo {
+  font-family: var(--font-serif-en);
+  font-size: 1.05rem;
+  letter-spacing: 0.24em;
+  color: var(--color-accent-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.opening-curtain__skip {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 3;
+  font-family: var(--font-serif-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  color: var(--color-muted-on-dark);
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(221, 226, 228, 0.25);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.opening-curtain__skip:hover {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+/* --- 03. Smooth Page-Transition Veil --- */
+.transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 450;
+  background-color: var(--color-mortex-deep);
+  background-image: var(--mortex-grain);
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.36s var(--ease-vivace);
+}
+
+.transition-veil.is-active {
+  transform: scaleY(1);
+  transform-origin: top center;
+}
+
+/* --- 04. Custom Silver Ring Cursor (Desktop fine pointer only) --- */
+.silver-cursor {
+  position: fixed;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(162, 170, 172, 0.85);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: 480;
+  opacity: 0;
+  transition: width 0.28s var(--ease-vivace), height 0.28s var(--ease-vivace),
+              top 0.28s var(--ease-vivace), left 0.28s var(--ease-vivace),
+              opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  will-change: transform;
+}
+
+.silver-cursor.is-active {
+  opacity: 1;
+}
+
+.silver-cursor.is-hover {
+  width: 56px;
+  height: 56px;
+  top: -28px;
+  left: -28px;
+  border-color: var(--color-accent-on-dark);
+  background-color: rgba(140, 179, 157, 0.14);
+}
+
+@media (pointer: coarse) {
+  .silver-cursor {
+    display: none;
+  }
+}
+
+/* --- 05. Tactile Press Ripple & 3D Tilt Specular Glare --- */
+.btn,
+.mobile-bar__btn,
+.accordion__trigger {
+  position: relative;
+  overflow: hidden;
+}
+
+.tactile-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%) scale(0);
+  animation: tactileRipple 0.62s var(--ease-vivace) forwards;
+  pointer-events: none;
+}
+
+@keyframes tactileRipple {
+  to {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+  }
+}
+
+[data-tilt] {
+  position: relative;
+  transition: transform 0.35s var(--ease-vivace), box-shadow 0.35s var(--ease-vivace);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+[data-tilt]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.24) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+[data-tilt]:hover::before {
+  opacity: 1;
+}
+
+/* --- 06. Header Sound Toggle (1-Tap Mute / Unmute) --- */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-serif-en);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  opacity: 0.88;
+  transition: opacity 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.sound-toggle:hover {
+  opacity: 1;
+}
+
+.sound-toggle__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.sound-toggle__bar {
+  width: 2px;
+  height: 4px;
+  background-color: currentColor;
+  transition: height 0.25s ease;
+}
+
+.sound-toggle.is-on .sound-toggle__bar:nth-child(1) {
+  animation: soundWave 0.9s ease-in-out infinite;
+}
+.sound-toggle.is-on .sound-toggle__bar:nth-child(2) {
+  animation: soundWave 0.7s ease-in-out 0.2s infinite;
+}
+.sound-toggle.is-on .sound-toggle__bar:nth-child(3) {
+  animation: soundWave 1.05s ease-in-out 0.1s infinite;
+}
+
+@keyframes soundWave {
+  0%, 100% { height: 3px; }
+  50% { height: 11px; }
+}
+
+/* --- 07. APPLE-STYLE 4-ACT STICKY SCROLL-DRIVEN CINEMA --- */
+.cinema-story {
+  position: relative;
+  height: 360vh;
+  background-color: var(--color-mortex-deep);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(162, 170, 172, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(59, 91, 74, 0.2) 0%, transparent 55%),
+    var(--mortex-grain);
+  color: var(--color-ink-on-dark);
+}
+
+.cinema-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinema-kinetic-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(0, -50%, 0);
+  font-family: var(--font-serif-en);
+  font-size: clamp(5rem, 16vw, 15rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: rgba(221, 226, 228, 0.055);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.cinema-hud {
+  position: absolute;
+  top: calc(var(--header-h) + 1.25rem);
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  color: var(--color-muted-on-dark);
+  pointer-events: none;
+}
+
+.cinema-hud__bpm {
+  color: var(--color-accent-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema-nav {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cinema-nav__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(221, 226, 228, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-en);
+  font-size: 0.75rem;
+  color: var(--color-muted-on-dark);
+  transition: border-color 0.35s, background-color 0.35s, color 0.35s, transform 0.35s;
+}
+
+.cinema-nav__dot.is-active {
+  border-color: var(--color-accent-on-dark);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  transform: scale(1.12);
+}
+
+.cinema-progress {
+  width: 1px;
+  height: 64px;
+  background-color: rgba(221, 226, 228, 0.18);
+  overflow: hidden;
+}
+
+.cinema-progress__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent-on-dark);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.cinema-act {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + 2.5rem) calc(var(--gutter) + 2.75rem) 3rem var(--gutter);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.cinema-act--full {
+  grid-template-columns: 1fr;
+  padding: 0;
+  max-width: none;
+}
+
+.cinema-act__frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  max-height: 68vh;
+  overflow: hidden;
+  border: 1px solid rgba(221, 226, 228, 0.24);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+  will-change: transform, border-radius;
+}
+
+.cinema-act__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cinema-act--full .cinema-act__frame {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  max-height: none;
+  border: none;
+}
+
+.cinema-act--full .cinema-act__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 31, 32, 0.35) 0%, rgba(28, 31, 32, 0.72) 100%);
+  z-index: 1;
+}
+
+.cinema-act--full .cinema-act__copy {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+  padding-inline: var(--gutter);
+}
+
+.cinema-act__num {
+  font-family: var(--font-serif-en);
+  font-size: 0.9375rem;
+  letter-spacing: 0.24em;
+  color: var(--color-accent-on-dark);
+  margin-bottom: 0.9rem;
+}
+
+.cinema-act__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  margin-bottom: 1.25rem;
+}
+
+.cinema-act__desc {
+  color: var(--color-muted-on-dark);
+  font-size: var(--text-base);
+  max-width: 30rem;
+}
+
+.cinema-act--full .cinema-act__desc {
+  margin-inline: auto;
+  color: rgba(244, 246, 245, 0.92);
+}
+
+/* --- 08. HORIZONTAL KINETIC FILMSTRIP GALLERY (Desktop Sticky / Mobile Swipe) --- */
+.filmstrip-gallery {
+  position: relative;
+  height: 240vh;
+  background-color: var(--color-paper);
+  background-image: var(--mortex-grain);
+}
+
+.filmstrip__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--header-h);
+}
+
+.filmstrip__bg-type {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate3d(0, -50%, 0);
+  font-family: var(--font-serif-en);
+  font-size: clamp(4.5rem, 13vw, 12rem);
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  color: rgba(28, 31, 32, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.filmstrip__head {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.filmstrip__hint {
+  font-family: var(--font-serif-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  color: var(--color-muted);
+}
+
+.filmstrip__track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+
+.filmstrip-card {
+  flex: 0 0 clamp(290px, 30vw, 420px);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-rule);
+  padding: 0.9rem;
+  box-shadow: 0 20px 50px rgba(28, 31, 32, 0.08);
+}
+
+.filmstrip-card__img {
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.filmstrip-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.filmstrip-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filmstrip-card__label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.filmstrip-card__tag {
+  font-family: var(--font-serif-en);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+
+/* --- Responsive Adjustments for Cinema & Filmstrip on Mobile (375px) --- */
+@media (max-width: 768px) {
+  .sound-toggle__label {
+    display: none;
+  }
+
+  .cinema-story {
+    height: 310vh;
+  }
+
+  .cinema-nav {
+    right: 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .cinema-nav__dot {
+    width: 24px;
+    height: 24px;
+    font-size: 0.6875rem;
+  }
+
+  .cinema-progress {
+    height: 40px;
+  }
+
+  .cinema-act {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1.25rem;
+    padding: calc(var(--header-h) + 2.5rem) 3rem calc(var(--mobile-bar-h) + 1.5rem) var(--gutter);
+  }
+
+  .cinema-act__frame {
+    max-height: 38vh;
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .cinema-act__title {
+    font-size: clamp(1.38rem, 5.8vw, 1.85rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .cinema-act__desc {
+    font-size: var(--text-sm);
+    line-height: 1.75;
+  }
+
+  .filmstrip-gallery {
+    height: auto;
+    padding-block: var(--space-lg);
+  }
+
+  .filmstrip__sticky {
+    position: static;
+    height: auto;
+    padding-top: 0;
+  }
+
+  .filmstrip__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .filmstrip__track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+
+  .filmstrip-card {
+    flex: 0 0 80vw;
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-stage,
+  .opening-curtain,
+  .silver-cursor,
+  .transition-veil {
+    display: none !important;
+  }
+
+  .cinema-story,
+  .filmstrip-gallery {
+    height: auto;
+  }
+
+  .cinema-stage,
+  .filmstrip__sticky {
+    position: static;
+    height: auto;
+  }
+
+  .cinema-act {
+    position: relative;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
