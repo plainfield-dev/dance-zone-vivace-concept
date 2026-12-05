@@ -1,0 +1,1217 @@
+/* ==========================================================================
+   Dance zone VIVACE — Section-Unique Editorial Layouts
+   Every section has a distinct visual architecture & rhythm.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   00. Site Header & Mobile Drawer
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  transition:
+    background-color var(--dur-fast) var(--ease-vivace),
+    border-color var(--dur-fast) var(--ease-vivace),
+    color var(--dur-fast) var(--ease-vivace);
+  color: var(--color-white);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(247, 245, 242, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-ink);
+  border-bottom-color: var(--color-rule);
+}
+
+.site-header__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-mark__en {
+  font-family: var(--font-serif-en);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.brand-mark__sub {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-nav__link {
+  position: relative;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  padding-block: 0.25rem;
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-fast) var(--ease-vivace);
+}
+
+.site-nav__link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  border: 1px solid currentColor;
+  transition:
+    background-color var(--dur-fast) var(--ease-vivace),
+    border-color var(--dur-fast) var(--ease-vivace),
+    color var(--dur-fast) var(--ease-vivace);
+}
+
+.site-nav__cta:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu-toggle__line {
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+  transition: transform var(--dur-fast) var(--ease-vivace), opacity var(--dur-fast);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Mobile Fullscreen Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6.5rem var(--gutter) 3rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-vivace);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer__close {
+  position: absolute;
+  top: 16px;
+  right: var(--gutter);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--color-ink-on-dark);
+}
+
+.mobile-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--color-rule-dark);
+}
+
+.mobile-drawer__num {
+  font-family: var(--font-serif-en);
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+  letter-spacing: 0.14em;
+}
+
+.mobile-drawer__label {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: 0.08em;
+}
+
+.mobile-drawer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted-on-dark);
+}
+
+/* --------------------------------------------------------------------------
+   01. HERO — Full-Bleed Atmospheric Frame + Asymmetric Editorial Type
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.hero__media {
+  position: absolute;
+  inset: -4% 0;
+  z-index: 0;
+}
+
+.hero__media picture,
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Editorial vignette for crisp text legibility without muddying the light */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(24, 23, 21, 0.42) 0%, rgba(24, 23, 21, 0.18) 38%, rgba(24, 23, 21, 0.72) 100%),
+    linear-gradient(90deg, rgba(24, 23, 21, 0.52) 0%, rgba(24, 23, 21, 0.08) 60%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + 3rem) var(--gutter) clamp(3rem, 7vh, 5.5rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2rem;
+}
+
+.hero__text {
+  max-width: 760px;
+}
+
+.hero__tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-serif-en);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  color: rgba(247, 245, 242, 0.88);
+  margin-bottom: 1.5rem;
+}
+
+.hero__tempo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  margin-bottom: 1.75rem;
+}
+
+.hero__lead {
+  font-size: var(--text-lead);
+  line-height: 1.85;
+  color: rgba(247, 245, 242, 0.9);
+  max-width: 34rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.hero__meta-note {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: rgba(247, 245, 242, 0.78);
+}
+
+/* Right-edge Vertical Writing & Scroll Beat */
+.hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero__vertical {
+  font-size: 0.875rem;
+  color: rgba(247, 245, 242, 0.85);
+  letter-spacing: 0.28em;
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 72px;
+  background-color: rgba(247, 245, 242, 0.25);
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   02. PHILOSOPHY — Asymmetric Editorial Overlap (Negative Space as Design)
+   -------------------------------------------------------------------------- */
+.philosophy {
+  padding-block: var(--space-2xl) var(--space-xl);
+  position: relative;
+}
+
+.philosophy__grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.philosophy__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.philosophy__rail-num {
+  font-family: var(--font-serif-en);
+  font-size: 0.9375rem;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+}
+
+.philosophy__rail-text {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.philosophy__body {
+  padding-top: clamp(0rem, 4vw, 3.5rem);
+}
+
+.philosophy__title {
+  margin-top: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.philosophy__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 32rem;
+}
+
+.philosophy__quote {
+  margin-top: 2.5rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+/* Overlapping Dual-Photo Composition */
+.philosophy__visuals {
+  position: relative;
+  padding-bottom: clamp(4rem, 9vw, 7.5rem);
+}
+
+.philosophy__photo-main {
+  width: 82%;
+  margin-left: auto;
+  aspect-ratio: 4 / 5.25;
+}
+
+.philosophy__photo-sub {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48%;
+  aspect-ratio: 3 / 3.9;
+  box-shadow: 0 24px 60px rgba(24, 23, 21, 0.14);
+}
+
+.philosophy__caption {
+  margin-top: 1rem;
+  text-align: right;
+  font-family: var(--font-serif-en);
+  font-size: 0.875rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   03. TEMPO OF BEAUTY — Dark Sumi Interlude + Staggered Editorial Trio
+   -------------------------------------------------------------------------- */
+.pillars {
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+  padding-block: var(--space-xl);
+}
+
+.pillars__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2rem 4rem;
+  align-items: end;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule-dark);
+}
+
+.pillars__intro {
+  color: var(--color-muted-on-dark);
+  font-size: var(--text-base);
+  max-width: 28rem;
+}
+
+/* Staggered asymmetric editorial grid (NOT 3 equal boxes) */
+.pillars__list {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: var(--space-lg);
+}
+
+.pillar-item--one {
+  grid-column: 1 / span 5;
+}
+
+.pillar-item--two {
+  grid-column: 7 / span 6;
+  margin-top: clamp(0rem, 7vw, 6.5rem);
+}
+
+.pillar-item--three {
+  grid-column: 3 / span 7;
+  margin-top: clamp(1rem, 3vw, 3rem);
+}
+
+.pillar-item__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-rule-dark);
+}
+
+.pillar-item__roman {
+  font-family: var(--font-serif-en);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+}
+
+.pillar-item__en {
+  font-family: var(--font-serif-en);
+  font-size: 0.9375rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted-on-dark);
+}
+
+.pillar-item__photo {
+  margin-bottom: 1.75rem;
+}
+
+.pillar-item--one .pillar-item__photo {
+  aspect-ratio: 4 / 5.1;
+}
+
+.pillar-item--two .pillar-item__photo,
+.pillar-item--three .pillar-item__photo {
+  aspect-ratio: 16 / 11;
+}
+
+.pillar-item__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  color: var(--color-ink-on-dark);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.pillar-item__desc {
+  color: var(--color-muted-on-dark);
+  max-width: 34rem;
+}
+
+/* --------------------------------------------------------------------------
+   04. FIRST STEP (TRIAL) — Sticky Split Magazine Spread
+   -------------------------------------------------------------------------- */
+.trial {
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.trial__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(3rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+.trial__sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 2.5rem);
+}
+
+.trial__title {
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.trial__price-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+  margin-block: 2rem;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.trial__duration {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
+
+.trial__free {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 500;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.trial__facts {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.trial__fact-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  font-size: var(--text-sm);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.trial__fact-row dt {
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+}
+
+.trial__fact-row dd {
+  color: var(--color-ink);
+}
+
+.trial__cta-note {
+  margin-top: 0.85rem;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* Right scrolling steps */
+.trial__steps {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5.5rem);
+}
+
+.step-block__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.step-block__num {
+  font-family: var(--font-serif-en);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.step-block__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  color: var(--color-ink);
+}
+
+.step-block__photo {
+  aspect-ratio: 16 / 11;
+  margin-bottom: 1.25rem;
+}
+
+.step-block__desc {
+  max-width: 34rem;
+}
+
+/* --------------------------------------------------------------------------
+   05. LESSONS & TARIFF — Architectural Catalogue Ledger + Tall Portrait
+   -------------------------------------------------------------------------- */
+.tariff {
+  padding-block: var(--space-xl);
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.tariff__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.tariff__header {
+  margin-bottom: 2.5rem;
+}
+
+.tariff__title {
+  margin-top: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.tariff__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  color: var(--color-ink);
+}
+
+.tariff__seal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.ledger {
+  border-top: 1px solid var(--color-ink);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto auto;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--color-rule);
+  transition: background-color var(--dur-fast) var(--ease-vivace);
+}
+
+.ledger__row:hover {
+  background-color: var(--color-paper);
+}
+
+.ledger__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  letter-spacing: 0.06em;
+}
+
+.ledger__sub {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+  letter-spacing: 0.04em;
+}
+
+.ledger__unit {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.ledger__price {
+  font-family: var(--font-serif-en);
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 500;
+  color: var(--color-ink);
+  text-align: right;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.ledger__price--accent {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  color: var(--color-accent);
+}
+
+.ledger__yen {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  margin-left: 0.2rem;
+  font-weight: 400;
+}
+
+.tariff__notes {
+  margin-top: 1.75rem;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tariff__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 2.5rem);
+}
+
+.tariff__photo {
+  aspect-ratio: 3 / 4.05;
+}
+
+.tariff__aside-caption {
+  margin-top: 1.15rem;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   06. FAQ — Minimal Hairline Accordion
+   -------------------------------------------------------------------------- */
+.faq {
+  padding-block: var(--space-xl);
+}
+
+.faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.faq__lead {
+  margin-top: 1.25rem;
+  color: var(--color-muted);
+  max-width: 22rem;
+}
+
+.accordion {
+  border-top: 1px solid var(--color-ink);
+}
+
+.accordion__item {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.6rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  color: var(--color-ink);
+  letter-spacing: 0.04em;
+  transition: color var(--dur-fast) var(--ease-vivace);
+}
+
+.accordion__trigger:hover {
+  color: var(--color-accent);
+}
+
+.accordion__plus {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.accordion__plus::before,
+.accordion__plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transition: transform var(--dur-fast) var(--ease-vivace), opacity var(--dur-fast);
+}
+
+.accordion__plus::after {
+  transform: rotate(90deg);
+}
+
+.accordion__trigger[aria-expanded="true"] .accordion__plus::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-vivace);
+}
+
+.accordion__panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.accordion__panel-inner {
+  overflow: hidden;
+}
+
+.accordion__answer {
+  padding-bottom: 1.75rem;
+  color: var(--color-ink-soft);
+  max-width: 42rem;
+}
+
+/* --------------------------------------------------------------------------
+   07. SPACE & ACCESS — Panoramic Floor + Asymmetric Studio Facts
+   -------------------------------------------------------------------------- */
+.access {
+  padding-block: 0 var(--space-xl);
+}
+
+.access__panorama {
+  width: 100%;
+  max-height: 70vh;
+  aspect-ratio: 16 / 8.5;
+  margin-bottom: var(--space-lg);
+}
+
+.access__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.access__title {
+  margin-top: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.access__dl {
+  border-top: 1px solid var(--color-ink);
+}
+
+.access__row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.access__row dt {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+}
+
+.access__row dd {
+  color: var(--color-ink);
+}
+
+.access__tel {
+  font-family: var(--font-serif-en);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.access__tel:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.access__links {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.access__sign-wrap {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.access__sign {
+  aspect-ratio: 4 / 5;
+}
+
+.access__sign-cap {
+  margin-top: 0.9rem;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   08. FINALE CTA & FOOTER — Quiet Sumi Closing
+   -------------------------------------------------------------------------- */
+.finale {
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+  padding-block: var(--space-xl) var(--space-lg);
+}
+
+.finale__inner {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.finale__title {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.finale__copy {
+  color: var(--color-muted-on-dark);
+  margin-bottom: 2.75rem;
+}
+
+.finale__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.25rem;
+}
+
+.finale__line-id {
+  margin-top: 1.25rem;
+  font-family: var(--font-serif-en);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--color-muted-on-dark);
+}
+
+.site-footer {
+  background-color: var(--color-ink);
+  color: var(--color-muted-on-dark);
+  border-top: 1px solid var(--color-rule-dark);
+  padding-block: 2.5rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.site-footer__links a:hover {
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   09. MOBILE FIXED BOTTOM BAR (LINE Booking + Phone)
+   -------------------------------------------------------------------------- */
+.mobile-bar {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .philosophy__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .philosophy__rail {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    padding-top: 0;
+  }
+
+  .philosophy__rail-text {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.18em;
+  }
+
+  .pillars__header,
+  .trial__grid,
+  .tariff__grid,
+  .faq__grid,
+  .access__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trial__sticky,
+  .tariff__aside {
+    position: static;
+  }
+
+  .tariff__aside {
+    max-width: 460px;
+  }
+
+  .pillar-item--one,
+  .pillar-item--two,
+  .pillar-item--three {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  body {
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero__content {
+    grid-template-columns: 1fr;
+    padding-bottom: 3rem;
+  }
+
+  .hero__aside {
+    display: none;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .philosophy__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy__visuals {
+    padding-bottom: 3.5rem;
+  }
+
+  .philosophy__photo-main {
+    width: 88%;
+  }
+
+  .philosophy__photo-sub {
+    width: 50%;
+  }
+
+  .ledger__row {
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+  }
+
+  .ledger__unit {
+    grid-column: 1 / 2;
+    font-size: var(--text-xs);
+  }
+
+  .ledger__price {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .access__panorama {
+    aspect-ratio: 4 / 3;
+  }
+
+  .access__row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .finale__actions {
+    flex-direction: column;
+  }
+
+  .finale__actions .btn {
+    width: 100%;
+  }
+
+  /* Mobile Bottom Fixed Action Bar */
+  .mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-mobile-bar);
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    background-color: rgba(24, 23, 21, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(247, 245, 242, 0.14);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-bar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: var(--mobile-bar-h);
+    padding: 0.75rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-white);
+  }
+
+  .mobile-bar__btn--line {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .mobile-bar__btn--tel {
+    background-color: transparent;
+    color: var(--color-ink-on-dark);
+    border-left: 1px solid rgba(247, 245, 242, 0.14);
+  }
+}

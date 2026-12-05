@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dance zone VIVACE｜明石市大久保の社交ダンススタジオ — ひと拍、生きる速度が上がる。</title>
+  <meta name="description" content="明石市・JR大久保駅徒歩2分の社交ダンススタジオ「Dance zone VIVACE」。ひと拍、生きる速度が上がる。初心者・お一人歓迎、体験レッスン40分無料、入会金・月会費無料。ご予約は公式LINE @dancezonevivace へ。">
+  <meta name="theme-color" content="#181715">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dance zone VIVACE｜ひと拍、生きる速度が上がる。">
+  <meta property="og:description" content="明石市・JR大久保駅徒歩2分の社交ダンススタジオ。体験40分無料・入会金・月会費無料。">
+  <meta property="og:image" content="https://plainfield-dev.github.io/dance-zone-vivace-concept/assets/images/hero-desktop.webp">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Minimal External Fonts (Google Fonts only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
+  <!-- +α: 2px Vermilion Tempo Progress Bar -->
+  <div class="tempo-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a href="#top" class="brand-mark" aria-label="Dance zone VIVACE トップへ戻る">
+        <span class="brand-mark__en">Dance zone VIVACE</span>
+        <span class="brand-mark__sub">AKASHI OKUBO — BALLROOM STUDIO</span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list">
+          <li><a href="#philosophy" class="site-nav__link">想い</a></li>
+          <li><a href="#beauty" class="site-nav__link">3つの変化</a></li>
+          <li><a href="#trial" class="site-nav__link">体験レッスン</a></li>
+          <li><a href="#tariff" class="site-nav__link">料金</a></li>
+          <li><a href="#faq" class="site-nav__link">よくある質問</a></li>
+          <li><a href="#access" class="site-nav__link">アクセス</a></li>
+        </ul>
+        <a
+          href="https://lin.ee/s0xOf1P"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="site-nav__cta"
+        >
+          LINE体験予約
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="メニューを開く"
+        aria-controls="mobile-drawer"
+        aria-expanded="false"
+      >
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer__close" id="drawer-close" aria-label="メニューを閉じる">
+      &times;
+    </button>
+
+    <nav class="mobile-drawer__nav" aria-label="モバイルナビゲーション">
+      <a href="#philosophy" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">01</span>
+        <span class="mobile-drawer__label">想い — VIVACE</span>
+      </a>
+      <a href="#beauty" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">02</span>
+        <span class="mobile-drawer__label">踊るたびの変化</span>
+      </a>
+      <a href="#trial" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">03</span>
+        <span class="mobile-drawer__label">無料体験レッスン</span>
+      </a>
+      <a href="#tariff" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">04</span>
+        <span class="mobile-drawer__label">料金のご案内</span>
+      </a>
+      <a href="#faq" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">05</span>
+        <span class="mobile-drawer__label">よくあるご質問</span>
+      </a>
+      <a href="#access" class="mobile-drawer__link">
+        <span class="mobile-drawer__num">06</span>
+        <span class="mobile-drawer__label">アクセス・営業時間</span>
+      </a>
+    </nav>
+
+    <div class="mobile-drawer__meta">
+      <p>JR大久保駅 徒歩2分 ／ 10:00〜21:00（木・日休み）</p>
+      <p>公式LINE：@dancezonevivace ／ TEL：080-4392-0798</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         01. HERO — Full-Bleed Atmospheric Frame + Editorial Typography
+         ==================================================================== -->
+    <section class="hero" id="top" aria-label="メインビジュアル">
+      <div class="hero__media" data-parallax="0.16">
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/images/hero-mobile.webp" type="image/webp">
+          <img
+            src="assets/images/hero-desktop.webp"
+            alt="明石市大久保のDance zone VIVACEスタジオで優雅にホールドを組むダンサー"
+            width="1800"
+            height="1120"
+            fetchpriority="high"
+          >
+        </picture>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__text">
+          <p class="hero__tempo">
+            <span class="hero__tempo-dot" aria-hidden="true"></span>
+            <span>vivace — A single beat, and life moves briskly.</span>
+          </p>
+
+          <h1 class="hero__title split-chars">ひと拍、<br>生きる速度が上がる。</h1>
+
+          <p class="hero__lead" data-reveal="fade" data-delay="1">
+            背筋がすっと伸びる。呼吸が深くなる。音楽の最初のひと拍に足を委ねた瞬間から、毎日の景色が軽やかに変わりはじめます。
+          </p>
+
+          <div class="hero__actions" data-reveal="fade" data-delay="2">
+            <a
+              href="https://lin.ee/s0xOf1P"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--light"
+              id="hero-line-cta"
+            >
+              <span>公式LINEで無料体験を予約</span>
+              <span class="btn__arrow" aria-hidden="true"></span>
+            </a>
+            <span class="hero__meta-note">体験40分 無料 ／ 入会金・月会費 無料 ／ お一人歓迎</span>
+          </div>
+        </div>
+
+        <aside class="hero__aside" aria-hidden="true">
+          <span class="hero__vertical tategaki">明石・大久保 社交ダンススタジオ</span>
+          <span class="hero__scroll-line"></span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02. PHILOSOPHY — Asymmetric Editorial Overlap & Negative Space
+         ==================================================================== -->
+    <section class="philosophy" id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="philosophy__grid">
+          <div class="philosophy__rail" aria-hidden="true">
+            <span class="philosophy__rail-num">01</span>
+            <span class="philosophy__rail-text tategaki">序章 — ヴィヴァーチェという速度</span>
+          </div>
+
+          <div class="philosophy__body">
+            <p class="eyebrow">Philosophy</p>
+            <h2 class="heading-display heading-h2 philosophy__title split-chars" id="philosophy-heading">
+              背筋が伸びる、<br>その瞬間から。
+            </h2>
+
+            <div class="philosophy__copy" data-reveal="fade">
+              <p>
+                音楽用語で「生き生きと、軽快に」を意味する <em>vivace</em>。それは急ぐことではなく、身体の芯に静かなハリが宿り、心が前へひらいていく速度のことです。
+              </p>
+              <p>
+                Dance zone VIVACE が大切にしているのは、難しいステップを競うことではありません。正しい姿勢と呼吸、しなやかな身のこなし、そして音楽に寄り添う心地よさ。
+              </p>
+              <p>
+                「ダンスははじめて」「パートナーがいない」——通い始める方のほとんどが、お一人・未経験からのスタートです。年齢も経験も置いて、まずは最初のひと拍から。
+              </p>
+            </div>
+
+            <blockquote class="philosophy__quote" data-reveal="fade" data-delay="1">
+              姿勢と表情、心の余白まで磨かれる。<br>
+              大人のための、美しい習慣を明石・大久保から。
+            </blockquote>
+          </div>
+
+          <div class="philosophy__visuals">
+            <figure class="philosophy__photo-main photo-mask" data-parallax="0.06">
+              <img
+                src="assets/images/philosophy-main.webp"
+                alt="美しいホールドで静かに呼吸を合わせるダンサーの立ち姿"
+                width="960"
+                height="1260"
+                loading="lazy"
+              >
+            </figure>
+
+            <figure class="philosophy__photo-sub photo-mask" data-parallax="-0.14">
+              <img
+                src="assets/images/philosophy-shoes.webp"
+                alt="木のフロアへ踏み出すダンスシューズのモノクローム接写"
+                width="760"
+                height="980"
+                loading="lazy"
+              >
+            </figure>
+
+            <p class="philosophy__caption">First beat on the oak floor — Akashi Okubo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. TEMPO OF BEAUTY — Dark Sumi Interlude + Staggered Trio
+         ==================================================================== -->
+    <section class="pillars" id="beauty" aria-labelledby="beauty-heading">
+      <div class="container">
+        <div class="pillars__header">
+          <div>
+            <p class="eyebrow eyebrow--light">Tempo of Beauty</p>
+            <h2 class="heading-display heading-display--light heading-h2 split-chars" id="beauty-heading" style="margin-top: 1.1rem;">
+              踊るたびに、<br>日常が変わる。
+            </h2>
+          </div>
+          <p class="pillars__intro" data-reveal="fade">
+            レッスンを終えてスタジオの扉を出るとき、ふだんの歩き方や鏡に映る佇まいが、ほんの少し変わっていることに気づきます。
+          </p>
+        </div>
+
+        <div class="pillars__list">
+          <!-- Pillar I -->
+          <article class="pillar-item pillar-item--one">
+            <div class="pillar-item__meta">
+              <span class="pillar-item__roman">I</span>
+              <span class="pillar-item__en">Posture — 立ち姿</span>
+            </div>
+            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="0.06">
+              <img
+                src="assets/images/pillar-posture.webp"
+                alt="光あふれるスタジオの中央に凛と立つシルエット"
+                width="880"
+                height="1140"
+                loading="lazy"
+              >
+            </div>
+            <h3 class="pillar-item__title" data-reveal="fade">エレガントな立ち姿が、ふだんの所作になる</h3>
+            <p class="pillar-item__desc" data-reveal="fade" data-delay="1">
+              重心と背骨のラインを丁寧に整えることで、無理に力を入れなくても自然と背筋が伸び、日々の歩き方や立ち居振る舞いに静かな品格が宿ります。
+            </p>
+          </article>
+
+          <!-- Pillar II -->
+          <article class="pillar-item pillar-item--two">
+            <div class="pillar-item__meta">
+              <span class="pillar-item__roman">II</span>
+              <span class="pillar-item__en">Suppleness — しなやかさ</span>
+            </div>
+            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="-0.08">
+              <img
+                src="assets/images/pillar-supple.webp"
+                alt="鏡に向かって腕を伸ばし軽やかに踊るグループレッスン風景"
+                width="1000"
+                height="760"
+                loading="lazy"
+              >
+            </div>
+            <h3 class="pillar-item__title" data-reveal="fade">音楽とめぐる、軽やかでしなやかな身体</h3>
+            <p class="pillar-item__desc" data-reveal="fade" data-delay="1">
+              心地よいリズムに合わせて全身を動かす社交ダンスは、頑張りすぎずに続けられる運動習慣。関節や体幹がほぐれ、呼吸まで軽やかになります。
+            </p>
+          </article>
+
+          <!-- Pillar III -->
+          <article class="pillar-item pillar-item--three">
+            <div class="pillar-item__meta">
+              <span class="pillar-item__roman">III</span>
+              <span class="pillar-item__en">Radiance — 輝き</span>
+            </div>
+            <div class="pillar-item__photo photo-mask photo-mask--dark" data-parallax="0.05">
+              <img
+                src="assets/images/pillar-radiance.webp"
+                alt="講師と手を取り合い自然な笑顔で踊る生徒のレッスン風景"
+                width="1000"
+                height="760"
+                loading="lazy"
+              >
+            </div>
+            <h3 class="pillar-item__title" data-reveal="fade">関西トップクラスのプロと、自分のペースで</h3>
+            <p class="pillar-item__desc" data-reveal="fade" data-delay="1">
+              現役のプロダンサーが基礎からやさしくリード。マンツーマンで「自分にも踊れた」という小さな自信を重ねるたび、表情にいきいきとした輝きが生まれます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04. FIRST STEP (TRIAL) — Sticky Split Magazine Spread
+         ==================================================================== -->
+    <section class="trial" id="trial" aria-labelledby="trial-heading">
+      <div class="container">
+        <div class="trial__grid">
+          <div class="trial__sticky">
+            <p class="eyebrow">First Step</p>
+            <h2 class="heading-display heading-h2 trial__title split-chars" id="trial-heading">
+              体験レッスン。<br>まずは、ひと拍から。
+            </h2>
+            <p data-reveal="fade">
+              社交ダンスがまったく初めてでもご安心ください。マンツーマンで、ブルースやジルバなど親しみやすいステップをゆったりと体験いただけます。
+            </p>
+
+            <div class="trial__price-banner" data-reveal="fade">
+              <span class="trial__duration">マンツーマン体験 40分</span>
+              <span class="trial__free">無料</span>
+            </div>
+
+            <dl class="trial__facts" data-reveal="fade" data-delay="1">
+              <div class="trial__fact-row">
+                <dt>対象</dt>
+                <dd>未経験・お一人参加・経験者の方まで歓迎</dd>
+              </div>
+              <div class="trial__fact-row">
+                <dt>服装</dt>
+                <dd>動きやすい普段着でOK（無料スカートレンタルあり）</dd>
+              </div>
+              <div class="trial__fact-row">
+                <dt>持ち物</dt>
+                <dd>室内履き（無料レンタルシューズをご用意しています）</dd>
+              </div>
+              <div class="trial__fact-row">
+                <dt>ご予約</dt>
+                <dd>公式LINE @dancezonevivace よりご希望日時を送信</dd>
+              </div>
+            </dl>
+
+            <a
+              href="https://lin.ee/s0xOf1P"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+              id="trial-line-cta"
+            >
+              <span>公式LINEで体験レッスンを予約</span>
+              <span class="btn__arrow" aria-hidden="true"></span>
+            </a>
+            <p class="trial__cta-note">24時間以内にスタジオよりご返信いたします。ご相談のみもお気軽にどうぞ。</p>
+          </div>
+
+          <div class="trial__steps">
+            <article class="step-block">
+              <div class="step-block__head">
+                <span class="step-block__num tabular">01</span>
+                <h3 class="step-block__title">公式LINEからご希望日時を送信</h3>
+              </div>
+              <p class="step-block__desc" data-reveal="fade">
+                公式LINE（<strong>@dancezonevivace</strong>）を友だち追加のうえ、お名前とご希望の日時をお送りください。「まずは話だけ聞いてみたい」というお問い合わせも大歓迎です。
+              </p>
+            </article>
+
+            <article class="step-block">
+              <div class="step-block__head">
+                <span class="step-block__num tabular">02</span>
+                <h3 class="step-block__title">スタジオへお越しください</h3>
+              </div>
+              <figure class="step-block__photo photo-mask">
+                <img
+                  src="assets/images/trial-welcome.webp"
+                  alt="カウンターで笑顔でお迎えするDance zone VIVACEの講師陣"
+                  width="1100"
+                  height="760"
+                  loading="lazy"
+                >
+              </figure>
+              <p class="step-block__desc" data-reveal="fade">
+                JR大久保駅から徒歩2分、水田ビル3F。扉を開けると、講師が笑顔でお迎えします。更衣室や無料レンタルシューズもございますので、手ぶらに近い感覚でお越しいただけます。
+              </p>
+            </article>
+
+            <article class="step-block">
+              <div class="step-block__head">
+                <span class="step-block__num tabular">03</span>
+                <h3 class="step-block__title">音楽に合わせて、最初の40分</h3>
+              </div>
+              <figure class="step-block__photo photo-mask">
+                <img
+                  src="assets/images/trial-lesson.webp"
+                  alt="明るいスタジオで和やかにステップを楽しむレッスン風景"
+                  width="1100"
+                  height="760"
+                  loading="lazy"
+                >
+              </figure>
+              <p class="step-block__desc" data-reveal="fade">
+                ご自身のペースに合わせて一歩ずつ。プロがやさしくリードするので、「私にも踊れた」という心地よい驚きをその日のうちに体感していただけます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. LESSONS & TARIFF — Architectural Catalogue Ledger
+         ==================================================================== -->
+    <section class="tariff" id="tariff" aria-labelledby="tariff-heading">
+      <div class="container">
+        <div class="tariff__grid">
+          <div>
+            <div class="tariff__header">
+              <p class="eyebrow">Lessons &amp; Tariff</p>
+              <h2 class="heading-display heading-h2 tariff__title split-chars" id="tariff-heading">
+                通いやすさの設計。
+              </h2>
+              <div class="tariff__seal" data-reveal="fade">
+                <span class="tariff__seal-dot" aria-hidden="true"></span>
+                <span>入会金・月会費 無料</span>
+              </div>
+            </div>
+
+            <div class="ledger" data-reveal="fade">
+              <div class="ledger__row">
+                <div>
+                  <span class="ledger__name">体験レッスン</span>
+                  <span class="ledger__sub">まずは一度、音楽とスタジオの空気を体感</span>
+                </div>
+                <span class="ledger__unit tabular">40分</span>
+                <span class="ledger__price ledger__price--accent">無料</span>
+              </div>
+
+              <div class="ledger__row">
+                <div>
+                  <span class="ledger__name">入門コース</span>
+                  <span class="ledger__sub">ブルース・ジルバ・マンボなど、はじめての方向けマンツーマン</span>
+                </div>
+                <span class="ledger__unit tabular">25分</span>
+                <span class="ledger__price tabular">2,250<span class="ledger__yen">円</span></span>
+              </div>
+
+              <div class="ledger__row">
+                <div>
+                  <span class="ledger__name">初心者コース</span>
+                  <span class="ledger__sub">ワルツ・タンゴ・チャチャチャ・ルンバへステップアップ</span>
+                </div>
+                <span class="ledger__unit tabular">25分</span>
+                <span class="ledger__price tabular">2,700<span class="ledger__yen">円</span></span>
+              </div>
+
+              <div class="ledger__row">
+                <div>
+                  <span class="ledger__name">個人レッスン</span>
+                  <span class="ledger__sub">姿勢・身体の使い方・表現まで、目標に合わせた完全個別指導</span>
+                </div>
+                <span class="ledger__unit tabular">25分</span>
+                <span class="ledger__price tabular">4,200<span class="ledger__yen">円〜</span></span>
+              </div>
+
+              <div class="ledger__row">
+                <div>
+                  <span class="ledger__name">グループクラス</span>
+                  <span class="ledger__sub">仲間と音楽を楽しみながら、無理なく続けるグループレッスン</span>
+                </div>
+                <span class="ledger__unit tabular">1回</span>
+                <span class="ledger__price tabular">1,500<span class="ledger__yen">円〜</span></span>
+              </div>
+            </div>
+
+            <ul class="tariff__notes" data-reveal="fade">
+              <li>※ 入会金・月会費は一切かかりません。ご自身のペースで通っていただけます。</li>
+              <li>※ お支払いは現金の都度払い、またはお得なコースチケットをご用意しています。</li>
+              <li>※ どのクラスが合うか迷われる場合も、体験レッスン時に丁寧にご案内いたします。</li>
+            </ul>
+          </div>
+
+          <aside class="tariff__aside">
+            <figure class="tariff__photo photo-mask" data-parallax="0.08">
+              <img
+                src="assets/images/tariff-hands.webp"
+                alt="丁寧に手を取り合いホールドを組むプロダンサーのクローズアップ"
+                width="900"
+                height="1220"
+                loading="lazy"
+              >
+            </figure>
+            <p class="tariff__aside-caption">
+              はじめるハードルは静かに低く、<br>
+              レッスンの質はまっすぐ高く。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06. FAQ — Minimal Hairline Accordion
+         ==================================================================== -->
+    <section class="faq" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq__grid">
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2 class="heading-display heading-h2 split-chars" id="faq-heading" style="margin-top: 1.1rem;">
+              はじめる前の、<br>小さな疑問。
+            </h2>
+            <p class="faq__lead" data-reveal="fade">
+              はじめて扉を開ける前に気になることをまとめました。そのほかのご質問も公式LINEからいつでもお尋ねください。
+            </p>
+          </div>
+
+          <div class="accordion" data-reveal="fade">
+            <div class="accordion__item">
+              <h3>
+                <button type="button" class="accordion__trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                  <span>ダンスがまったく初めてでも大丈夫ですか？</span>
+                  <span class="accordion__plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="accordion__panel is-open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="accordion__panel-inner">
+                  <p class="accordion__answer">
+                    はい、もちろんです。通ってくださる方の多くがダンス未経験からのスタートです。お一人おひとりのペースに合わせて、基本の立ち方やリズムの取り方から丁寧にお伝えします。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion__item">
+              <h3>
+                <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                  <span>パートナーがいなくても、一人で通えますか？</span>
+                  <span class="accordion__plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="accordion__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="accordion__panel-inner">
+                  <p class="accordion__answer">
+                    はい、ほとんどの方がお一人で始められます。個人レッスンでは講師と、グループクラスでは受講されている皆様や講師と踊りますのでご安心ください。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion__item">
+              <h3>
+                <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                  <span>ダンスシューズや専用の服装は必要ですか？</span>
+                  <span class="accordion__plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="accordion__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="accordion__panel-inner">
+                  <p class="accordion__answer">
+                    最初は動きやすい普段着と室内履きで大丈夫です。無料のレンタルシューズやレンタルスカートもご用意していますので、体験レッスンはお気軽にお越しください。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion__item">
+              <h3>
+                <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                  <span>どのくらいの年齢層の方が通っていますか？</span>
+                  <span class="accordion__plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="accordion__panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="accordion__panel-inner">
+                  <p class="accordion__answer">
+                    50代〜70代の大人の女性を中心に、キッズからシルバー世代まで幅広い年齢層の方に楽しんでいただいています。年齢制限はございません。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion__item">
+              <h3>
+                <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                  <span>入会金や月会費はかかりますか？</span>
+                  <span class="accordion__plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="accordion__panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="accordion__panel-inner">
+                  <p class="accordion__answer">
+                    入会金・月会費ともに無料です。レッスンを受けられた分だけのお支払いなので、ご予定や体調に合わせて無理なく続けていただけます。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07. SPACE & ACCESS — Panoramic Floor + Studio Information
+         ==================================================================== -->
+    <section class="access" id="access" aria-labelledby="access-heading">
+      <figure class="access__panorama photo-mask" data-parallax="0.06">
+        <img
+          src="assets/images/space-floor.webp"
+          alt="大きな鏡と明るい自然光が広がるDance zone VIVACEのダンスフロア"
+          width="1800"
+          height="960"
+          loading="lazy"
+        >
+      </figure>
+
+      <div class="container">
+        <div class="access__grid">
+          <div>
+            <p class="eyebrow">Space &amp; Access</p>
+            <h2 class="heading-display heading-h2 access__title split-chars" id="access-heading">
+              JR大久保駅から、<br>歩いて2分。
+            </h2>
+
+            <dl class="access__dl" data-reveal="fade">
+              <div class="access__row">
+                <dt>スタジオ名</dt>
+                <dd>Dance zone VIVACE（ダンスゾーン ヴィヴァーチェ）</dd>
+              </div>
+              <div class="access__row">
+                <dt>所在地</dt>
+                <dd>〒674-0058 兵庫県明石市大久保町駅前1丁目11-8 水田ビル3F</dd>
+              </div>
+              <div class="access__row">
+                <dt>アクセス</dt>
+                <dd>JR神戸線「大久保駅」より徒歩2分</dd>
+              </div>
+              <div class="access__row">
+                <dt>営業時間</dt>
+                <dd class="tabular">10:00〜21:00</dd>
+              </div>
+              <div class="access__row">
+                <dt>定休日</dt>
+                <dd>木曜・日曜</dd>
+              </div>
+              <div class="access__row">
+                <dt>電話番号</dt>
+                <dd>
+                  <a href="tel:08043920798" class="access__tel tabular">080-4392-0798</a>
+                </dd>
+              </div>
+              <div class="access__row">
+                <dt>ご予約</dt>
+                <dd>公式LINE <strong>@dancezonevivace</strong></dd>
+              </div>
+            </dl>
+
+            <div class="access__links" data-reveal="fade" data-delay="1">
+              <a
+                href="https://maps.google.com/?q=兵庫県明石市大久保町駅前1丁目11-8+水田ビル"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+              >
+                <span>Googleマップで開く</span>
+                <span class="btn__arrow" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="access__sign-wrap">
+            <figure class="access__sign photo-mask" data-parallax="-0.06">
+              <img
+                src="assets/images/access-sign.webp"
+                alt="水田ビル外壁に掲げられたDance zone VIVACEの丸い看板"
+                width="840"
+                height="1060"
+                loading="lazy"
+              >
+            </figure>
+            <p class="access__sign-cap">水田ビル3F — 雨の日も通いやすい駅前ロケーション</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08. FINALE CTA — Quiet Sumi Closing
+         ==================================================================== -->
+    <section class="finale" aria-labelledby="finale-heading">
+      <div class="container">
+        <div class="finale__inner">
+          <p class="eyebrow eyebrow--light">Reservation</p>
+          <h2 class="heading-display heading-display--light heading-h2 finale__title split-chars" id="finale-heading">
+            最初のひと拍を、<br>公式LINEから。
+          </h2>
+          <p class="finale__copy" data-reveal="fade">
+            40分の無料体験レッスンは、公式LINEより24時間いつでもお申し込みいただけます。お電話でのお問い合わせも承っております。
+          </p>
+
+          <div class="finale__actions" data-reveal="fade" data-delay="1">
+            <a
+              href="https://lin.ee/s0xOf1P"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--light"
+              id="finale-line-cta"
+            >
+              <span>公式LINEで無料体験を予約する</span>
+              <span class="btn__arrow" aria-hidden="true"></span>
+            </a>
+            <a href="tel:08043920798" class="btn btn--outline-light">
+              <span class="tabular">TEL 080-4392-0798</span>
+            </a>
+          </div>
+
+          <p class="finale__line-id">Official LINE : @dancezonevivace</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p>&copy; Dance zone VIVACE — Akashi Okubo</p>
+          <p style="margin-top: 0.35rem; opacity: 0.72;">Concept Design &amp; Craft by Studio AKASHI</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="https://lin.ee/s0xOf1P" target="_blank" rel="noopener noreferrer">Official LINE</a>
+          <a href="https://www.instagram.com/vivacedancezone/?hl=ja" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="#top">Page Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MOBILE FIXED BOTTOM BAR (LINE Booking + Phone)
+       ====================================================================== -->
+  <div class="mobile-bar" role="region" aria-label="クイック予約メニュー">
+    <a
+      href="https://lin.ee/s0xOf1P"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mobile-bar__btn mobile-bar__btn--line"
+      id="mobile-bar-line"
+    >
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+      </svg>
+      <span>LINE無料体験予約</span>
+    </a>
+    <a href="tel:08043920798" class="mobile-bar__btn mobile-bar__btn--tel" id="mobile-bar-tel">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+      </svg>
+      <span>電話する</span>
+    </a>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="js/reveal.js" defer></script>
+  <script src="js/parallax.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Dance zone VIVACE — Design Tokens
+   Theme: 「ひと拍、生きる速度が上がる。」 (A single beat, and life moves vivace.)
+   Palette: 2 base neutrals (Alabaster / Sumi) + 1 restrained accent (Vivace Vermilion)
+   ========================================================================== */
+
+:root {
+  /* --- Color System (Strict 2-3 Color Discipline) --- */
+  --color-paper: #F7F5F2;         /* Warm Alabaster — main canvas */
+  --color-white: #FFFFFF;         /* Pure gallery white */
+  --color-stone: #ECE8E2;         /* Soft warm stone surface */
+  --color-rule: #D9D4CC;          /* Hairline borders on light */
+  --color-rule-dark: rgba(247, 245, 242, 0.16); /* Hairline borders on dark */
+
+  --color-ink: #181715;           /* Deep Sumi Charcoal — primary text & dark canvas */
+  --color-ink-soft: #43403C;      /* Body copy — AAA contrast (>9:1 on paper) */
+  --color-muted: #6C6760;         /* Captions & labels — AA+ contrast (>5.2:1 on paper) */
+  --color-ink-on-dark: #F4F1EC;   /* Primary text on dark sumi */
+  --color-muted-on-dark: #B5AFA7; /* Secondary text on dark sumi (>7:1 on ink) */
+
+  /* Single Accent Color: Vivace Vermilion (restrained heartbeat / tempo mark) */
+  --color-accent: #A63A2E;
+  --color-accent-hover: #8C2D22;
+  --color-accent-soft: rgba(166, 58, 46, 0.12);
+
+  /* --- Typography --- */
+  --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+
+  /* Fluid Type Scale (Readability floor: 16px body) */
+  --text-xs: 0.8125rem;                          /* 13px */
+  --text-sm: 0.9375rem;                          /* 15px */
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem); /* 16px -> 17px */
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+  --text-h2: clamp(1.85rem, 1.35rem + 2.1vw, 3.25rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
+  --text-numeral: clamp(2.5rem, 1.8rem + 3vw, 4.75rem);
+
+  /* --- Spacing & Rhythm --- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: clamp(3.5rem, 5vw, 6rem);
+  --space-xl: clamp(5.5rem, 9vw, 10.5rem);
+  --space-2xl: clamp(7rem, 12vw, 14rem);
+
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-h: 76px;
+  --mobile-bar-h: 68px;
+
+  /* --- Motion Curves (Quiet, Musical, Weighted) --- */
+  --ease-vivace: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 0.35s;
+  --dur-med: 0.75s;
+  --dur-slow: 1.15s;
+
+  /* --- Z-index Layers --- */
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-header: 100;
+  --z-progress: 120;
+  --z-drawer: 150;
+  --z-mobile-bar: 140;
+}
