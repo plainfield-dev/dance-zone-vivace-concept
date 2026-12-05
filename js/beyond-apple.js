@@ -111,15 +111,15 @@
     const MOODS = {
       morning: {
         label: '10:00 — 柔らかな朝の自然光が白と木目のフロアを満たす時間。',
-        filter: 'brightness(1.06) contrast(1.02) saturate(0.74)',
+        filter: 'brightness(0.99) contrast(1.03) saturate(0.96)',
       },
       silver: {
         label: '14:00 — 澄んだ白銀の明かりと鏡の奥行きが最も冴える時間。',
-        filter: 'brightness(1.01) contrast(1.10) saturate(0.45)',
+        filter: 'brightness(0.95) contrast(1.06) saturate(0.70)',
       },
       evening: {
         label: '19:00 — モールテックスの陰影と静かな照明に包まれる大人の時間。',
-        filter: 'brightness(0.84) contrast(1.18) saturate(0.55)',
+        filter: 'brightness(0.82) contrast(1.12) saturate(0.75)',
       },
     };
 
